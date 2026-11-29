@@ -37,6 +37,15 @@ $ ui-vocab 磨砂玻璃
 
 ## 安装
 
+**不需要自己 clone 维护源码**——下面三种都是在线安装/在线运行；`git clone` 只在你**想改词库**或本地开发时才需要。
+
+| 方式 | 命令 | 适合 |
+|---|---|---|
+| agent skill | `npx skills add vinsmoke-sanji59/ui-vocab` | 大多数情况，装一次长期用 |
+| 临时试一次 | `npx skills use vinsmoke-sanji59/ui-vocab` | 只想看看它怎么回答 |
+| 直接跑 CLI | `npx -y github:vinsmoke-sanji59/ui-vocab mosha` | 不想安装，随用随走 |
+| 改词库 / 开发 | `git clone …` + `install.sh` | 要往词库加自己的词 |
+
 ### 1. 作为 agent skill（推荐）
 
 ```bash
@@ -87,6 +96,13 @@ ui-vocab add                       # 交互式登记新词条
 ui-vocab add --from-file=draft.json # 批量登记（agent 用这个）
 ui-vocab check                     # 校验词库：别名冲突 / 悬空引用 / 拼音覆盖
 ui-vocab build                     # 由 data/terms.json 重建 references/ 与 demo/
+```
+
+不想安装也能用（npm 会临时拉取仓库，用完不留在本地）：
+
+```bash
+npx -y github:vinsmoke-sanji59/ui-vocab mosha
+npx -y github:vinsmoke-sanji59/ui-vocab "从下面滑上来的" --limit=2
 ```
 
 给 agent 的典型用法：

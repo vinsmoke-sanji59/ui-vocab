@@ -46,6 +46,15 @@ Plain glossaries only cover B. A and C are where imprecise prompts actually come
 
 ## Install
 
+**You never need to clone and maintain the source** — the first three options below install or run straight from GitHub. `git clone` is only for *editing the glossary* or local development.
+
+| Option | Command | When |
+|---|---|---|
+| agent skill | `npx skills add vinsmoke-sanji59/ui-vocab` | default; install once |
+| try it once | `npx skills use vinsmoke-sanji59/ui-vocab` | just want to see how it answers |
+| run the CLI | `npx -y github:vinsmoke-sanji59/ui-vocab mosha` | no install at all |
+| edit the glossary | `git clone …` + `install.sh` | adding your own terms |
+
 ### 1. As an agent skill (recommended)
 
 ```bash
@@ -96,6 +105,13 @@ ui-vocab add                       # interactive new-entry wizard
 ui-vocab add --from-file=draft.json # batch add (agents use this)
 ui-vocab check                     # validate: alias clashes / dangling refs / pinyin coverage
 ui-vocab build                     # regenerate references/ and demo/ from data/terms.json
+```
+
+No install needed either — npm fetches the repo on the fly and leaves nothing behind:
+
+```bash
+npx -y github:vinsmoke-sanji59/ui-vocab mosha
+npx -y github:vinsmoke-sanji59/ui-vocab "从下面滑上来的" --limit=2
 ```
 
 Typical prompt for an agent:
