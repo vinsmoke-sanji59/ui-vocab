@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 词库校验：字段完整、id 唯一、别名不冲突、引用不悬空
-import { loadData, normalize } from '../lib/vocab.mjs';
-import { c } from '../lib/vocab.mjs';
+import { loadData, normalize, c, FW_LABELS } from '../lib/vocab.mjs';
+import { missingChars } from '../lib/pinyin.mjs';
 
 const REQUIRED = ['id', 'category', 'canonical', 'oneLine'];
 const RECOMMENDED = ['zh', 'aliases'];
@@ -46,7 +46,22 @@ export function check({ quiet = false } = {}) {
     if (!t.css && !t.tailwind && t.category !== 'motion' && t.category !== 'state') {
       warnings.push(`${t.id}: 没有 css / tailwind，agent 拿不到落地方案`);
     }
+    if (t.equiv) {
+      for (const [k, v] of Object.entries(t.equiv)) {
+        if (!FW_LABELS[k]) errors.push(`${t.id}: equiv 里有未知框架 ${k}（可选 ${Object.keys(FW_LABELS).join('/')}）`);
+        if (v !== null && typeof v !== 'string') errors.push(`${t.id}: equiv.${k} 必须是字符串或 null`);
+        if (v === '') errors.push(`${t.id}: equiv.${k} 是空字符串，无对应请写 null`);
+      }
+      if (!Object.values(t.equiv).some((v) => v)) warnings.push(`${t.id}: equiv 全为 null，可以整个删掉`);
+    }
   }
+
+  // 拼音表覆盖：新增汉字后需要 npm run build:pinyin
+  const allText = data.terms
+    .map((t) => [t.zh, t.canonical, t.oneLine, ...(t.aliases || [])].filter(Boolean).join(''))
+    .join('');
+  const miss = missingChars(allText);
+  if (miss.length) warnings.push(`${miss.length} 个汉字没有拼音映射（${miss.slice(0, 12).join(' ')}${miss.length > 12 ? ' …' : ''}）→ npm run build:pinyin`);
 
   const byCat = Object.keys(data.categories)
     .map((k) => `${k}:${data.terms.filter((t) => t.category === k).length}`)

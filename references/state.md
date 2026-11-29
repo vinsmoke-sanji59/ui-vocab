@@ -15,6 +15,7 @@ background: linear-gradient(90deg, rgb(0 0 0 / 0.06) 25%, rgb(0 0 0 / 0.03) 37%,
 
 Tailwind：`rounded-md bg-[linear-gradient(90deg,rgb(0_0_0/0.06)_25%,rgb(0_0_0/0.03)_37%,rgb(0_0_0/0.06)_63%)] bg-[length:400%_100%] animate-shimmer`
 
+- **框架**：原生：无对应 · shadcn/ui：`Skeleton` · Ant Design：`Skeleton` · Element Plus：`el-skeleton`
 - **易混**：流光 / 扫光（`shimmer`）— shimmer 是骨架屏上可选的那道扫光，不是骨架本身
 - **慎用**：骨架形状和最终布局不一致会造成跳动（CLS），比白屏更糟；加载 <300ms 就别上骨架。
 
@@ -45,6 +46,7 @@ Tailwind：`bg-[linear-gradient(105deg,transparent_40%,rgb(255_255_255/0.55)_50%
 
 Tailwind：`focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500`
 
+- **框架**：原生：`:focus-visible` · shadcn/ui：`Tailwind ring-*` · Ant Design：无对应 · Element Plus：无对应
 - **易混**：发丝边（`hairline-border`）— 发丝边是装饰，焦点环是可达性要求
 - **慎用**：用 :focus 代替会让鼠标点击也出现边框；`outline: none` 且无替代是最常见的无障碍事故。
 
@@ -60,6 +62,7 @@ opacity: 0.5; cursor: not-allowed; pointer-events: none;
 
 Tailwind：`opacity-50 cursor-not-allowed pointer-events-none`
 
+- **框架**：原生：`:disabled / aria-disabled` · shadcn/ui：无对应 · Ant Design：无对应 · Element Plus：无对应
 - **易混**：骨架屏（`skeleton`）— 骨架是加载中，禁用是确实不可用
 - **慎用**：`pointer-events: none` 会让按钮无法被聚焦、也无法显示“为什么禁用”的提示；更好的做法是保留可聚焦 + tooltip 说明原因。
 

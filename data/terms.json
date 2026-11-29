@@ -422,7 +422,13 @@
           "note": "弹窗拦截整页交互，浮层不拦截"
         }
       ],
-      "notFor": "在 overflow:hidden 祖先里会被裁掉；贴近视口边缘要翻转到另一侧，天然绝对定位做不到。"
+      "notFor": "在 overflow:hidden 祖先里会被裁掉；贴近视口边缘要翻转到另一侧，天然绝对定位做不到。",
+      "equiv": {
+        "native": "[popover] 属性（Popover API）",
+        "shadcn": "Popover",
+        "antd": "Popover",
+        "element": "el-popover"
+      }
     },
     {
       "id": "tooltip",
@@ -449,7 +455,13 @@
           "note": "带 ⓘ 按钮点开解释的叫 info tip / toggletip"
         }
       ],
-      "notFor": "移动端没有 hover，必须有替代；不要把重要信息只放 tooltip 里（触屏用户永远看不到）。"
+      "notFor": "移动端没有 hover，必须有替代；不要把重要信息只放 tooltip 里（触屏用户永远看不到）。",
+      "equiv": {
+        "native": "title 属性（样式不可控）",
+        "shadcn": "Tooltip",
+        "antd": "Tooltip",
+        "element": "el-tooltip"
+      }
     },
     {
       "id": "info-tip",
@@ -472,7 +484,13 @@
           "note": "tooltip 纯 hover，触屏不可达"
         }
       ],
-      "notFor": "它说明的是“术语/格式不直观”的东西；用来解释显而易见的按钮就是噪声。"
+      "notFor": "它说明的是“术语/格式不直观”的东西；用来解释显而易见的按钮就是噪声。",
+      "equiv": {
+        "native": "[popover] 手动触发",
+        "shadcn": "Tooltip（手动触发）",
+        "antd": "Popover",
+        "element": "el-popover"
+      }
     },
     {
       "id": "hovercard",
@@ -498,7 +516,13 @@
           "note": "hovercard 由悬停触发，无点击"
         }
       ],
-      "notFor": "移动端不可用；需要延迟出现 + 移入浮层不消失，纯 CSS hover 很难做稳。"
+      "notFor": "移动端不可用；需要延迟出现 + 移入浮层不消失，纯 CSS hover 很难做稳。",
+      "equiv": {
+        "native": null,
+        "shadcn": "HoverCard",
+        "antd": null,
+        "element": null
+      }
     },
     {
       "id": "modal-dialog",
@@ -537,7 +561,13 @@
           "note": "浮层不遮挡整页"
         }
       ],
-      "notFor": "能用内联/抽屉解决的别用弹窗；弹窗必须处理焦点陷阱、Esc、滚动锁、aria-modal，缺一样就是无障碍 bug。"
+      "notFor": "能用内联/抽屉解决的别用弹窗；弹窗必须处理焦点陷阱、Esc、滚动锁、aria-modal，缺一样就是无障碍 bug。",
+      "equiv": {
+        "native": "<dialog> + showModal()",
+        "shadcn": "Dialog / AlertDialog",
+        "antd": "Modal",
+        "element": "el-dialog"
+      }
     },
     {
       "id": "drawer",
@@ -561,7 +591,13 @@
           "note": "sheet 从底部升起，抽屉从侧边"
         }
       ],
-      "notFor": "宽屏上从右侧推入 + 遮罩 ≈ 换个位置的弹窗，注意别和 popover 混着用。"
+      "notFor": "宽屏上从右侧推入 + 遮罩 ≈ 换个位置的弹窗，注意别和 popover 混着用。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Sheet",
+        "antd": "Drawer",
+        "element": "el-drawer"
+      }
     },
     {
       "id": "sheet",
@@ -590,7 +626,13 @@
           "note": "弹窗居中并完全拦截，sheet 从底部且常可拖拽关闭"
         }
       ],
-      "notFor": "桌面端从底部弹很怪，桌面用 popover/弹窗；要处理拖拽关闭与安全区（env(safe-area-inset-bottom)）。"
+      "notFor": "桌面端从底部弹很怪，桌面用 popover/弹窗；要处理拖拽关闭与安全区（env(safe-area-inset-bottom)）。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Drawer（direction=bottom）",
+        "antd": "Drawer placement=bottom",
+        "element": "el-drawer direction=btt"
+      }
     },
     {
       "id": "command-palette",
@@ -613,7 +655,13 @@
           "note": "命令面板是弹窗的特定形态，核心是搜索 + 键盘导航"
         }
       ],
-      "notFor": "必须实现上下键 + 回车 + Esc，只做个输入框不叫命令面板。"
+      "notFor": "必须实现上下键 + 回车 + Esc，只做个输入框不叫命令面板。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Command（cmdk）",
+        "antd": null,
+        "element": null
+      }
     },
     {
       "id": "popconfirm",
@@ -635,7 +683,13 @@
           "note": "弹窗会打断整页，适用于不可逆重操作"
         }
       ],
-      "notFor": "不可逆的重操作（删账号、删库）仍应用弹窗，气泡太轻。"
+      "notFor": "不可逆的重操作（删账号、删库）仍应用弹窗，气泡太轻。",
+      "equiv": {
+        "native": null,
+        "shadcn": "AlertDialog（非气泡形态）",
+        "antd": "Popconfirm",
+        "element": "el-popconfirm"
+      }
     },
     {
       "id": "toast",
@@ -664,7 +718,13 @@
           "note": "内联提示留在页面内容里"
         }
       ],
-      "notFor": "报错信息不能只靠 toast（会消失、屏幕阅读器可能漏读），要同时留在页面里；同时最多 1～3 条。"
+      "notFor": "报错信息不能只靠 toast（会消失、屏幕阅读器可能漏读），要同时留在页面里；同时最多 1～3 条。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Sonner",
+        "antd": "message / notification",
+        "element": "ElMessage / ElNotification"
+      }
     },
     {
       "id": "banner",
@@ -690,7 +750,13 @@
           "note": "内联提示只影响它所在的那块内容"
         }
       ],
-      "notFor": "常规操作反馈不要上通栏，会永久占掉一条高度。"
+      "notFor": "常规操作反馈不要上通栏，会永久占掉一条高度。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Alert",
+        "antd": "Alert banner",
+        "element": "el-alert"
+      }
     },
     {
       "id": "inline-alert",
@@ -713,7 +779,13 @@
           "note": "banner 是整页级、通栏"
         }
       ],
-      "notFor": "每条字段错误都塞一个 alert 会淹没表单，字段级错误用内联校验文案。"
+      "notFor": "每条字段错误都塞一个 alert 会淹没表单，字段级错误用内联校验文案。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Alert",
+        "antd": "Alert",
+        "element": "el-alert"
+      }
     },
     {
       "id": "chip",
@@ -741,7 +813,13 @@
           "note": "分段控件是单选互斥，chip 可多选"
         }
       ],
-      "notFor": "只读状态别做成 chip，用户会试图点它。"
+      "notFor": "只读状态别做成 chip，用户会试图点它。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Badge（自写可关闭）",
+        "antd": "Tag.CheckableTag",
+        "element": "el-tag closable"
+      }
     },
     {
       "id": "badge",
@@ -764,7 +842,13 @@
           "note": "chip 可点可选可删"
         }
       ],
-      "notFor": "用颜色区分状态时一定要带文字，纯色点对新用户无意义。"
+      "notFor": "用颜色区分状态时一定要带文字，纯色点对新用户无意义。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Badge",
+        "antd": "Badge / Tag",
+        "element": "el-badge / el-tag"
+      }
     },
     {
       "id": "segmented-control",
@@ -787,7 +871,13 @@
           "note": "tabs 切换的是内容区，分段控件切换的是同一视图的视图模式"
         }
       ],
-      "notFor": "选项超过 5 个或文字较长时改下拉；它不做多选。"
+      "notFor": "选项超过 5 个或文字较长时改下拉；它不做多选。",
+      "equiv": {
+        "native": null,
+        "shadcn": "ToggleGroup / Tabs",
+        "antd": "Segmented",
+        "element": "el-segmented"
+      }
     },
     {
       "id": "tabs",
@@ -810,7 +900,13 @@
           "note": "分段控件切换同一视图的模式，不换内容区"
         }
       ],
-      "notFor": "超过 5～7 个标签改侧边导航；必须实现键盘左右键与 aria-controls，否则只是长得像 tab。"
+      "notFor": "超过 5～7 个标签改侧边导航；必须实现键盘左右键与 aria-controls，否则只是长得像 tab。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Tabs",
+        "antd": "Tabs",
+        "element": "el-tabs"
+      }
     },
     {
       "id": "spotlight-tour",
@@ -835,7 +931,13 @@
           "note": "那是卡片上的光标光斑装饰，这是真的引导流程"
         }
       ],
-      "notFor": "超过 3～4 步没人看，且必须可跳过；遮罩不要真的挡住操作（要 pointer-events 放行目标元素）。"
+      "notFor": "超过 3～4 步没人看，且必须可跳过；遮罩不要真的挡住操作（要 pointer-events 放行目标元素）。",
+      "equiv": {
+        "native": null,
+        "shadcn": null,
+        "antd": "Tour",
+        "element": null
+      }
     },
     {
       "id": "empty-state",
@@ -858,7 +960,13 @@
           "note": "骨架屏是加载中，空状态是加载完确实没数据"
         }
       ],
-      "notFor": "加载中显示空状态是典型 bug；筛选后为空要和“从来没数据”区分文案。"
+      "notFor": "加载中显示空状态是典型 bug；筛选后为空要和“从来没数据”区分文案。",
+      "equiv": {
+        "native": null,
+        "shadcn": null,
+        "antd": "Empty",
+        "element": "el-empty"
+      }
     },
     {
       "id": "skeleton",
@@ -883,7 +991,13 @@
           "note": "shimmer 是骨架屏上可选的那道扫光，不是骨架本身"
         }
       ],
-      "notFor": "骨架形状和最终布局不一致会造成跳动（CLS），比白屏更糟；加载 <300ms 就别上骨架。"
+      "notFor": "骨架形状和最终布局不一致会造成跳动（CLS），比白屏更糟；加载 <300ms 就别上骨架。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Skeleton",
+        "antd": "Skeleton",
+        "element": "el-skeleton"
+      }
     },
     {
       "id": "shimmer",
@@ -929,7 +1043,13 @@
           "note": "发丝边是装饰，焦点环是可达性要求"
         }
       ],
-      "notFor": "用 :focus 代替会让鼠标点击也出现边框；`outline: none` 且无替代是最常见的无障碍事故。"
+      "notFor": "用 :focus 代替会让鼠标点击也出现边框；`outline: none` 且无替代是最常见的无障碍事故。",
+      "equiv": {
+        "native": ":focus-visible",
+        "shadcn": "Tailwind ring-*",
+        "antd": null,
+        "element": null
+      }
     },
     {
       "id": "disabled",
@@ -951,7 +1071,13 @@
           "note": "骨架是加载中，禁用是确实不可用"
         }
       ],
-      "notFor": "`pointer-events: none` 会让按钮无法被聚焦、也无法显示“为什么禁用”的提示；更好的做法是保留可聚焦 + tooltip 说明原因。"
+      "notFor": "`pointer-events: none` 会让按钮无法被聚焦、也无法显示“为什么禁用”的提示；更好的做法是保留可聚焦 + tooltip 说明原因。",
+      "equiv": {
+        "native": ":disabled / aria-disabled",
+        "shadcn": null,
+        "antd": null,
+        "element": null
+      }
     },
     {
       "id": "optimistic-update",
@@ -998,7 +1124,13 @@
           "note": "masonry 高度自由、不对齐行"
         }
       ],
-      "notFor": "内容长度不可控时会出现大片空白；移动端必须降级成单列。"
+      "notFor": "内容长度不可控时会出现大片空白；移动端必须降级成单列。",
+      "equiv": {
+        "native": "CSS Grid + span",
+        "shadcn": null,
+        "antd": null,
+        "element": null
+      }
     },
     {
       "id": "masonry",
@@ -1022,7 +1154,13 @@
           "note": "bento 行对齐、有固定行高"
         }
       ],
-      "notFor": "column 方案会改变阅读顺序（先竖后横），键盘/屏幕阅读器体验差；大数据量要虚拟化，但瀑布流虚拟化很难。"
+      "notFor": "column 方案会改变阅读顺序（先竖后横），键盘/屏幕阅读器体验差；大数据量要虚拟化，但瀑布流虚拟化很难。",
+      "equiv": {
+        "native": "CSS columns（原生 masonry 未普及）",
+        "shadcn": null,
+        "antd": null,
+        "element": null
+      }
     },
     {
       "id": "sticky-header",
@@ -1044,7 +1182,13 @@
           "note": "吸顶常用玻璃质感，但那是视觉，不是布局"
         }
       ],
-      "notFor": "任何祖先有 overflow:hidden/auto 都会让 sticky 失效；锚点跳转会躲在头部下面，需要 scroll-margin-top。"
+      "notFor": "任何祖先有 overflow:hidden/auto 都会让 sticky 失效；锚点跳转会躲在头部下面，需要 scroll-margin-top。",
+      "equiv": {
+        "native": "position: sticky",
+        "shadcn": null,
+        "antd": "Affix（旧）/ Layout.Header",
+        "element": "el-affix"
+      }
     },
     {
       "id": "split-view",
@@ -1066,7 +1210,13 @@
           "note": "inset sidebar 是导航侧栏，split view 是两栏同权内容"
         }
       ],
-      "notFor": "窄屏必须变成“列表 → 详情”的栈式导航，两栏挤在 800px 下无法用。"
+      "notFor": "窄屏必须变成“列表 → 详情”的栈式导航，两栏挤在 800px 下无法用。",
+      "equiv": {
+        "native": "CSS Grid",
+        "shadcn": "Resizable",
+        "antd": "Splitter",
+        "element": "el-splitter"
+      }
     },
     {
       "id": "inset-sidebar",
@@ -1089,7 +1239,13 @@
           "note": "split view 无外层留白，边框到边"
         }
       ],
-      "notFor": "多了一层 padding 后 h-dvh 容易撑出滚动条，要用 box-sizing + min-height:0 处理。"
+      "notFor": "多了一层 padding 后 h-dvh 容易撑出滚动条，要用 box-sizing + min-height:0 处理。",
+      "equiv": {
+        "native": null,
+        "shadcn": "Sidebar",
+        "antd": "Layout.Sider",
+        "element": "el-container + el-aside"
+      }
     },
     {
       "id": "scroll-snap-carousel",
@@ -1114,7 +1270,13 @@
           "note": "瀑布流是纵向多列"
         }
       ],
-      "notFor": "每个子项要 `scroll-snap-align: start` 才吸附；键盘用户需要能 tab 进子项，全屏横滑要注意焦点顺序。"
+      "notFor": "每个子项要 `scroll-snap-align: start` 才吸附；键盘用户需要能 tab 进子项，全屏横滑要注意焦点顺序。",
+      "equiv": {
+        "native": "scroll-snap-type",
+        "shadcn": "Carousel",
+        "antd": "Carousel（非 snap）",
+        "element": "el-carousel"
+      }
     },
     {
       "id": "full-bleed",
@@ -1136,7 +1298,13 @@
           "note": "无关但常被混着描述"
         }
       ],
-      "notFor": "100vw 会把滚动条宽度算进去导致横向溢出，优先 `width:100%; margin-inline: calc(50% - 50cqw)` 或用 grid 的 full-bleed 列。"
+      "notFor": "100vw 会把滚动条宽度算进去导致横向溢出，优先 `width:100%; margin-inline: calc(50% - 50cqw)` 或用 grid 的 full-bleed 列。",
+      "equiv": {
+        "native": "Grid full-bleed 列 / margin-inline",
+        "shadcn": null,
+        "antd": null,
+        "element": null
+      }
     },
     {
       "id": "container-query",
@@ -1152,7 +1320,13 @@
       "css": ".card-wrap { container-type: inline-size; } @container (min-width: 480px) { .card { grid-template-columns: 80px 1fr; } }",
       "tailwind": "@container 语法：wrap 上加 @container，子项用 @md:grid-cols-[80px_1fr]",
       "confusedWith": [],
-      "notFor": "container-type: inline-size 会建立新的包含块，里面的 sticky/百分比定位会变；旧浏览器要 fallback。"
+      "notFor": "container-type: inline-size 会建立新的包含块，里面的 sticky/百分比定位会变；旧浏览器要 fallback。",
+      "equiv": {
+        "native": "@container + container-type",
+        "shadcn": null,
+        "antd": null,
+        "element": null
+      }
     },
     {
       "id": "eyebrow",

@@ -13,8 +13,10 @@ description: 把模糊的口语/中文样式描述反查成准确的前端术语
    ```bash
    node <skill-dir>/bin/ui-vocab.mjs 磨砂玻璃        # 中英混搜、口语也行
    node <skill-dir>/bin/ui-vocab.mjs "从下面滑上来的"
-   node <skill-dir>/bin/ui-vocab.mjs glass --json    # 机器可读，含 css/tailwind
+   node <skill-dir>/bin/ui-vocab.mjs mosha           # 拼音/首字母：mosha、msbl、boli
+   node <skill-dir>/bin/ui-vocab.mjs glass --json    # 机器可读，含 css/tailwind/equiv
    node <skill-dir>/bin/ui-vocab.mjs list effect      # 浏览分类
+   node <skill-dir>/bin/ui-vocab.mjs fw shadcn        # 某个框架的对应组件全集
    ```
    装了全局命令后可直接 `ui-vocab 磨砂玻璃`。
 2. CLI 无命中 → 读 `references/index.md`（一行一条的紧凑索引，代价小）。
@@ -34,6 +36,14 @@ description: 把模糊的口语/中文样式描述反查成准确的前端术语
 
 用户要落地时，再补 `css` / `tailwind` 两行，并**主动提一句易混项**——用户的真实错误通常是"说反了"，不是"不知道词"。
 
+用户在用某个组件库时，再补框架对应（来自词条的 `equiv`）：
+
+```
+shadcn/ui: Sheet  ·  Ant Design: Drawer placement=bottom  ·  Element Plus: el-drawer direction=btt
+```
+
+映射只到**组件粒度**，不写框架内部 API 细节；词条写 `null` 就是该框架没有对应，如实说"没有，需要自己拼"。
+
 ## 用户描述不出来时：追问协议
 
 别猜一次。按顺序收敛，**每步给 2–3 个候选让用户点选**（比让他描述快得多）：
@@ -48,12 +58,24 @@ description: 把模糊的口语/中文样式描述反查成准确的前端术语
 
 ## 遇到词库没有的新词
 
-任务结束时**必须登记**，否则这个 skill 一个月就废了：
+任务结束时**必须登记**，否则这个 skill 一个月就废了。优先选最轻的一条路径：
 
-1. 在 `<skill-dir>/data/terms.json` 的 `terms` 里追加一条（字段见 `data/schema.md`）。
-2. `node <skill-dir>/bin/ui-vocab.mjs check` —— 必过（别名冲突、悬空引用会报）。
-3. `node <skill-dir>/bin/ui-vocab.mjs build` —— 重建 `references/` 与 `demo/`。
-4. 向用户报告：新增了哪几条、`canonical` 是否由他确认。
+**① 只是多了个说法**（最常见，90%）→ 给已有词条加别名：
+
+```bash
+node <skill-dir>/bin/ui-vocab.mjs alias modal-dialog 弹框
+```
+
+**② 确实是新概念** → 交互式登记（一条命令问完，自动校验 + 重建 references/demo）：
+
+```bash
+node <skill-dir>/bin/ui-vocab.mjs add
+# 批量/脚本：node bin/ui-vocab.mjs add --from-file=draft.json
+```
+
+**③ 手工** → 改 `data/terms.json`（字段见 `data/schema.md`），再 `check` + `build`。
+
+登记后要向用户报告：新增/加别名的是哪条、`canonical` 是否由他确认。如果命令提示"新字符没有拼音"，提醒一句 `npm run build:pinyin`（需要 python3 + pypinyin）。
 
 `canonical` 由**用户**拍板，不要自己发明行业名；用户的口语进 `aliases`，这是词库唯一的真值来源。
 

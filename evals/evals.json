@@ -89,6 +89,50 @@
         "给出 mask-image radial-gradient 挖洞方案",
         "与卡片上的光标跟随光斑区分"
       ]
+    },
+    {
+      "id": 9,
+      "prompt": "mosha 是什么样式",
+      "expected_output": "用拼音检索命中玻璃拟态（Glassmorphism），给出实现并说明易混项。",
+      "files": [],
+      "expectations": [
+        "首行出现玻璃拟态或 Glassmorphism",
+        "没有因为是拼音而要求用户重打汉字",
+        "给出 backdrop-filter 实现"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "这个在 shadcn 里叫什么？（指侧边滑出的面板）",
+      "expected_output": "侧边抽屉 → shadcn/ui 里是 Sheet，并说明 Ant Design 是 Drawer、Element Plus 是 el-drawer。",
+      "files": [],
+      "expectations": [
+        "给出 drawer 术语",
+        "给出 shadcn 的 Sheet",
+        "同时给出 antd / element 的对应或说明可查 fw 命令"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "以后说『弹框』都指弹窗，帮我记一下",
+      "expected_output": "用 ui-vocab alias modal-dialog 弹框 登记，并复述登记后的效果（弹框 → modal-dialog）。",
+      "files": [],
+      "expectations": [
+        "使用 alias 命令而不是新建词条",
+        "说明这是给已有词条加别名",
+        "登记后简单验证一次检索"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "我要一个『身体』那种板子（无法识别的新词）",
+      "expected_output": "按五步追问协议收敛；确认为新概念后走 ui-vocab add 交互式登记，canonical 由用户确认。",
+      "files": [],
+      "expectations": [
+        "不直接猜实现",
+        "走追问协议（元素/层级/边界/质感/动效）",
+        "登记时 canonical 询问用户而不是自己发明"
+      ]
     }
   ]
 }

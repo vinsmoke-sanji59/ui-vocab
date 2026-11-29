@@ -2,7 +2,7 @@
 // ui-vocab CLI：把一句模糊的中文/英文描述变成一个准确的术语 + 可直接用的 CSS
 import { spawn } from 'node:child_process';
 import { join } from 'node:path';
-import { loadData, search, findById, formatCard, c, ROOT_DIR } from '../lib/vocab.mjs';
+import { loadData, search, findById, formatCard, formatEquiv, FW_LABELS, c, ROOT_DIR } from '../lib/vocab.mjs';
 
 const argv = process.argv.slice(2);
 const flags = new Set(argv.filter((a) => a.startsWith('--')));
@@ -22,6 +22,10 @@ function help() {
   ui-vocab show <id>        看单条完整词条
   ui-vocab list [category]  列出全部 / 某分类
   ui-vocab build            由 data/terms.json 重建 references/ 与 demo/
+  ui-vocab add              交互式登记新词条
+  ui-vocab add --from-file=f.json   从 JSON 批量登记（- 表示 stdin）
+  ui-vocab alias <id> <别名> 给已有词条加别名（最快、最常用）
+  ui-vocab fw [框架]        看某个框架的对应组件（shadcn/antd/element/native）
   ui-vocab check            校验词库（字段、重复别名、悬空引用）
   ui-vocab open             打开 demo/index.html 看效果
 
@@ -30,13 +34,17 @@ function help() {
   --limit=N     返回条数，默认 5
   --all         不过滤低分结果
   --quiet       只输出一行摘要
+  --fw=shadcn   只显示某个框架的映射
+  --force       add 时忽略校验错误（不建议）
 
 分类：${Object.keys(loadData().categories).join(' / ')}
 
 例：
   ui-vocab 磨砂玻璃
   ui-vocab 那个从下面滑上来的
-  ui-vocab glass tailwind`);
+  ui-vocab glass tailwind
+  ui-vocab mosha             # 拼音也行
+  ui-vocab fw shadcn         # shadcn 里对应哪些组件`);
 }
 
 async function openDemo() {
@@ -46,19 +54,76 @@ async function openDemo() {
   console.log(`opened ${file}`);
 }
 
+function fwOnly() {
+  const item = argv.find((a) => a.startsWith('--fw='));
+  return item ? item.split('=')[1] : null;
+}
+
 function out(term, data, opts) {
   if (has('json')) return JSON.stringify(term, null, 2);
   if (has('quiet')) {
     const hit = term.aliases?.find((a) => true);
     return `${c.cyan(term.zh || term.canonical)} ${c.gray('· ' + term.canonical)} ${c.gray('[' + term.category + ']')}${hit ? '' : ''}`;
   }
-  return formatCard(data, term, opts);
+  return formatCard(data, term, { ...opts, fw: fwOnly() });
 }
 
 async function main() {
-  const [cmd, ...rest] = words;
+  const [cmd, ...rest0] = words;
+  const rest = rest0;
+  const rest_ = rest0;
 
   if (has('help') || cmd === 'help' || cmd === '-h') return help();
+
+  if (cmd === 'add') {
+    const add = await import('./add.mjs');
+    const fileArg = argv.find((a) => a.startsWith('--from-file='));
+    if (fileArg) {
+      const ok = await add.runAddFromSource(fileArg.split('=').slice(1).join('='), { force: has('force') });
+      process.exit(ok ? 0 : 1);
+    }
+    if (has('from-stdin')) {
+      const ok = await add.runAddFromSource('-', { force: has('force') });
+      process.exit(ok ? 0 : 1);
+    }
+    const ok = await add.runAdd({ force: has('force') });
+    process.exit(ok ? 0 : 1);
+  }
+
+  if (cmd === 'alias') {
+    const [id, ...rest] = rest_;
+    if (!id || !rest.length) {
+      console.error('用法：ui-vocab alias <词条 id> <别名>');
+      process.exit(1);
+    }
+    const add = await import('./add.mjs');
+    try {
+      add.printReport(await add.commitAlias(id, rest.join(' ')));
+    } catch (e) {
+      console.error(c.red(String(e.message)));
+      process.exit(1);
+    }
+    return;
+  }
+
+  if (cmd === 'fw') {
+    const data = loadData();
+    const pick = rest_[0];
+    const keys = pick ? [pick] : Object.keys(FW_LABELS);
+    for (const k of keys) {
+      if (!FW_LABELS[k]) {
+        console.error(`未知框架：${k}（可选 ${Object.keys(FW_LABELS).join(' / ')}）`);
+        process.exit(1);
+      }
+      const rows = data.terms.filter((t) => t.equiv && t.equiv[k]);
+      console.log(`\n${c.bold(FW_LABELS[k])} ${c.gray('(' + rows.length + ' 条有对应)')}`);
+      for (const t of rows) {
+        console.log(`  ${(t.zh || t.canonical).padEnd(18)}${c.cyan(t.equiv[k])}  ${c.gray('#' + t.id)}`);
+      }
+    }
+    console.log();
+    return;
+  }
 
   if (cmd === 'build') {
     const { buildReferences, buildDemo } = await import('../lib/build.mjs');

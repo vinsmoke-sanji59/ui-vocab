@@ -1,7 +1,7 @@
 {
   "name": "ui-vocab",
-  "version": "0.1.0",
-  "description": "说出效果名，拿到代码：把模糊的中文/口语样式描述反查成准确的前端术语与 CSS",
+  "version": "0.2.0",
+  "description": "说出效果名，拿到代码：把模糊的中文/口语/拼音样式描述反查成准确的前端术语、CSS 与组件库对应名",
   "type": "module",
   "bin": {
     "ui-vocab": "bin/ui-vocab.mjs"
@@ -12,15 +12,18 @@
     "data",
     "references",
     "demo",
+    "scripts",
     "SKILL.md",
     "README.md"
   ],
   "scripts": {
     "build": "node lib/build.mjs",
+    "build:pinyin": "node scripts/build-pinyin.mjs",
     "check": "node bin/check.mjs",
     "open": "node bin/ui-vocab.mjs open",
     "test": "node --test test/*.test.mjs",
-    "verify": "npm run check && npm run build && npm test"
+    "verify": "npm run check && npm run build && npm test",
+    "add": "node bin/ui-vocab.mjs add"
   },
   "engines": {
     "node": ">=18"

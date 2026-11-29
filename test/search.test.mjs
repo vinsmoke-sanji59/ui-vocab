@@ -44,3 +44,31 @@ test('数据完整性：每条都有落地信息或明确豁免', () => {
     assert.ok(findById(data, t.id), `${t.id} 查不回来`);
   }
 });
+
+test('拼音检索：全拼 / 音节前缀 / 首字母 / 多音字', () => {
+  assert.equal(top('mosha'), 'glassmorphism');
+  assert.equal(top('moshaboli'), 'glassmorphism');
+  assert.equal(top('msbl'), 'glassmorphism');
+  assert.equal(top('boli'), 'glassmorphism');
+  assert.equal(top('xidingdaohang'), 'sticky-header');
+  assert.equal(top('saoguang'), 'shimmer');
+  assert.equal(top('tanchuang'), 'modal-dialog'); // 弹 dan|tan 多音字
+});
+
+test('拼音不制造噪音：短拉丁查询只认词首', () => {
+  const ids = search(data, 'gg').map((r) => r.term.id);
+  assert.ok(!ids.includes('stagger'), 'gg 不该命中 stagger（词中匹配）');
+  assert.ok(search(data, 'tab')[0].term.id === 'tabs', 'tab 应优先命中 tabs');
+});
+
+test('框架映射：结构合法且可查', () => {
+  const withEquiv = data.terms.filter((t) => t.equiv);
+  assert.ok(withEquiv.length >= 25, `只有 ${withEquiv.length} 条带 equiv`);
+  for (const t of withEquiv) {
+    for (const [k, v] of Object.entries(t.equiv)) {
+      assert.ok(['native', 'shadcn', 'antd', 'element'].includes(k), `${t.id}: 未知框架 ${k}`);
+      assert.ok(v === null || (typeof v === 'string' && v.length), `${t.id}.${k} 值非法`);
+    }
+  }
+  assert.equal(findById(data, 'modal-dialog').equiv.antd, 'Modal');
+});

@@ -55,11 +55,18 @@ npm run open      # 打开 demo/index.html：所有视觉效果的真实渲染
 ```bash
 ui-vocab 磨砂玻璃                  # 中英混搜，口语也能搜
 ui-vocab "从下面滑上来的"           # 整句描述
+ui-vocab mosha                    # 拼音（全拼 / 首字母 / 音节前缀都行）
+ui-vocab msbl                     # 磨砂玻璃
 ui-vocab 渐隐 --limit=3            # 控制条数
-ui-vocab glass --json              # 给 agent 用的机器可读输出（含 css/tailwind）
+ui-vocab glass --json              # 给 agent 用的机器可读输出（含 css/tailwind/equiv）
 ui-vocab show conic-border         # 单条完整词条
 ui-vocab list effect               # 浏览某个分类
-ui-vocab check                     # 校验词库（别名冲突、悬空引用）
+ui-vocab fw shadcn                 # shadcn/ui 里对应哪些组件
+ui-vocab show sheet --fw=antd      # 只看某个框架的对应
+ui-vocab alias modal-dialog 弹框    # 给已有词条加一个说法（最常见的维护动作）
+ui-vocab add                       # 交互式登记新词条
+ui-vocab add --from-file=draft.json # 批量登记（agent 用这个）
+ui-vocab check                     # 校验词库（别名冲突、悬空引用、拼音覆盖）
 ui-vocab build                     # 由 data/terms.json 重建 references/ 与 demo/
 ```
 
@@ -82,12 +89,40 @@ ui-vocab build                     # 由 data/terms.json 重建 references/ 与 
 
 完整索引：`references/index.md`（一行一条）。分类详情：`references/{category}.md`。
 
-## 加一条自己的词（这是它越用越准的关键）
+## 三种检索都能命中同一件事
 
 ```bash
-$EDITOR data/terms.json     # 追加一条，字段见 data/schema.md
-npm run verify              # check + build + test
-npm run open                # 看它在 demo 里的真实渲染
+$ ui-vocab 磨砂         # 中文口语
+$ ui-vocab mosha       # 拼音
+$ ui-vocab glass       # 英文
+→ 都是 玻璃拟态 / Glassmorphism
+```
+
+拼音表 (`data/pinyin.json`, 736 字) 由词库自动生成，支持多音字（`tanchuang` 能命中「弹窗」，因为弹 = dan|tan）。
+
+## 框架映射（29 条）
+
+组件类词条带 `equiv`：`原生` / `shadcn/ui` / `Ant Design` / `Element Plus`，写 `null` 就是该框架没有对应。
+
+```bash
+$ ui-vocab fw shadcn
+shadcn/ui (12 条有对应)
+  浮层 / 锚定面板  Popover        #popover
+  模态弹窗         Dialog        #modal-dialog
+  侧边抽屉         Sheet         #drawer
+  …
+```
+
+只在**组件粒度**做映射，不写框架内部 API（`placement` 这类放进值里作为必要注解），避免变成一套框架文档。
+
+## 加一条自己词（这是它越用越准的关键）
+
+```bash
+ui-vocab alias modal-dialog 弹框   # ① 只是多了个说法（最常见）
+ui-vocab add                      # ② 新概念，交互式问答
+npm run build:pinyin               # ③ 新词有新汉字时补拼音（需 python3 + pypinyin）
+npm run verify                    # check + build + test
+npm run open                      # 看它在 demo 里的真实渲染
 ```
 
 规则只有两条：
@@ -101,17 +136,20 @@ npm run open                # 看它在 demo 里的真实渲染
 ui-vocab/
 ├── SKILL.md              # agent 入口：查词顺序 + 追问协议 + 登记规则
 ├── data/
-│   ├── terms.json        # 唯一数据源（61 条词条）
+│   ├── terms.json        # 唯一数据源（61 条词条 / 29 条带框架映射）
+│   ├── pinyin.json       # 736 字的无调拼音（多音字用 | 分隔）
 │   └── schema.md         # 字段规则
 ├── references/           # 由 terms.json 生成，供 agent 按需读
 │   ├── index.md          # 紧凑索引
 │   └── effect.md … state.md
 ├── bin/
-│   ├── ui-vocab.mjs      # CLI（search / show / list / build / check / open）
+│   ├── ui-vocab.mjs      # CLI（search / show / list / fw / add / alias / build / check / open）
+│   ├── add.mjs           # 交互式登记 + 草稿校验（纯函数，可测）
 │   └── check.mjs         # 词库校验
-├── lib/                  # 加载、模糊匹配、终端渲染、构建
+├── lib/                  # 加载、模糊匹配、拼音、终端渲染、构建
+├── scripts/build-pinyin.mjs  # 从词库汉字生成拼音表
 ├── demo/index.html       # 可视化预览（由 terms.json 生成）
-└── test/                 # 检索行为回归测试
+└── test/                 # 13 条回归测试（检索 / 拼音 / 登记校验 / 框架映射）
 ```
 
 ## 与生态里现有 skill 的关系
@@ -128,11 +166,12 @@ ui-vocab/
 
 ## Roadmap
 
-- [ ] `ui-vocab add` 交互式登记（问答式生成词条）
-- [ ] 拼音检索（`moshai` → 磨砂）
+- [x] `ui-vocab add` 交互式登记（问答式生成词条）+ `alias` 快速加别名
+- [x] 拼音检索（`mosha` / `msbl` / `tanchuang` 多音字）
+- [x] 框架映射层（原生 / shadcn / Ant Design / Element Plus）
 - [ ] 每条词条配静态截图，便于贴到 PR/issue
-- [ ] 框架映射层（Vue/React 组件库：shadcn / Ant Design / Element Plus 对应名）
 - [ ] 反查：贴一张图 → 五维拆解 → 给出候选术语
+- [ ] 更多框架（MUI / Chakra / Vant）
 
 ## License
 
