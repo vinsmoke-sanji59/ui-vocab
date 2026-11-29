@@ -35,6 +35,7 @@ function help() {
   --all         不过滤低分结果
   --quiet       只输出一行摘要
   --fw=shadcn   只显示某个框架的映射
+  --fuzzy       整句描述时给出低置信候选（默认关闭：宁可空手，不要错配）
   --force       add 时忽略校验错误（不建议）
 
 分类：${Object.keys(loadData().categories).join(' / ')}
@@ -178,10 +179,14 @@ async function main() {
   const query = words.join(' ').trim();
   if (!query) return help();
 
-  const results = search(data, query, { limit: limitArg(), threshold: has('all') ? 0 : 0.32 });
+  const results = search(data, query, {
+    limit: limitArg(),
+    threshold: has('all') ? 0 : 0.32,
+    fuzzy: has('fuzzy'),
+  });
   if (!results.length) {
     console.error(`${c.yellow('没有匹配')}：${query}`);
-    console.error(c.gray('试试更短的口语词，或 `ui-vocab list` 浏览全部词条。'));
+    console.error(c.gray('试试更短的关键词（2～4 个字最准），整句加 --fuzzy 拿候选，或 `ui-vocab list` 浏览全部词条。'));
     process.exit(1);
   }
 
@@ -193,6 +198,8 @@ async function main() {
     for (const r of results) console.log(out(r.term, data));
     return;
   }
+
+  if (has('fuzzy')) console.log(c.yellow('⚠ 低置信候选') + c.gray('（整句模糊匹配，需要确认；准度不如关键词）') + '\n');
 
   results.forEach((r, i) => {
     if (i > 0) console.log(c.gray('  ·'));

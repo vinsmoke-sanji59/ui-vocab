@@ -17,9 +17,13 @@ description: 把模糊的口语/中文样式描述反查成准确的前端术语
    node <skill-dir>/bin/ui-vocab.mjs glass --json    # 机器可读，含 css/tailwind/equiv
    node <skill-dir>/bin/ui-vocab.mjs list effect      # 浏览分类
    node <skill-dir>/bin/ui-vocab.mjs fw shadcn        # 某个框架的对应组件全集
+   node <skill-dir>/bin/ui-vocab.mjs "整句描述" --fuzzy # 整句 → 低置信候选
    ```
    装了全局命令后可直接 `ui-vocab 磨砂玻璃`。
-2. CLI 无命中 → 读 `references/index.md`（一行一条的紧凑索引，代价小）。
+
+   **CLI 只吃关键词，不做语义**：`ui-vocab 磨砂`、`ui-vocab 从右边滑出来` 命中率很高；把整句需求（"卡片移上去有一圈光跟着走"）丢给它基本空手，这是故意的——宁可空手，不要错配一个术语。
+   整句请走第 2 步（`references/index.md` 只有 61 行，你读一遍做语义匹配完全够）；实在想拿候选再加 `--fuzzy`，但结果必须当作**待确认**，不能直接写进代码。
+2. CLI 无命中，或用户给的是**整句/段落式需求** → 读 `references/index.md`（61 行，一行一条），用语义匹配挑出候选。这一步是你的强项，别指望 CLI。
 3. 需要上下文或做辨析 → 读对应分类文件 `references/{effect,component,layout,typography,motion,state}.md`。
 
 **不要凭记忆编术语。** 词库没有的，明确说"词库里没有"，给最接近的近似名，并说明是近似。

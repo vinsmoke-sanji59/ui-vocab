@@ -72,3 +72,33 @@ test('框架映射：结构合法且可查', () => {
   }
   assert.equal(findById(data, 'modal-dialog').equiv.antd, 'Modal');
 });
+
+test('整句描述：默认空手（不错配），--fuzzy 才给候选', () => {
+  assert.equal(search(data, '那个卡片鼠标移上去有一圈光跟着走').length, 0);
+  const fuzzy = search(data, '卡片上有点颗粒感', { fuzzy: true });
+  assert.equal(fuzzy[0]?.term.id, 'noise-texture');
+});
+
+test('整句里完整包含别名时可以直接命中', () => {
+  assert.equal(top('我要一个从右边滑出来的编辑面板'), 'drawer');
+});
+
+test('整句 fuzzy 覆盖率抽样（不低于 80%）', () => {
+  const cases = [
+    ['列表滚到底部提示还能继续滚', 'scroll-shadow'],
+    ['标题上面那行很小的字', 'eyebrow'],
+    ['数字要等宽不然表格会抖', 'tabular-nums'],
+    ['文字超过两行就加省略号', 'line-clamp'],
+    ['加载的时候先显示灰色占位块', 'skeleton'],
+    ['背景有一团一团的彩色光', 'aurora-glow'],
+    ['按钮不能点的时候要灰掉', 'disabled'],
+    ['左边列表右边详情各自滚动', 'split-view'],
+    ['卡片能横着滑一张一张停住', 'scroll-snap-carousel'],
+    ['数据还没有的时候显示个提示', 'empty-state'],
+    ['鼠标移上去出现纯文字说明', 'tooltip'],
+    ['底部升起半屏选操作的面板', 'sheet'],
+    ['让元素突破容器宽度顶到屏幕边', 'full-bleed'],
+  ];
+  const hits = cases.filter(([q, exp]) => search(data, q, { fuzzy: true, limit: 3 }).some((r) => r.term.id === exp)).length;
+  assert.ok(hits / cases.length >= 0.8, `整句 top3 命中 ${hits}/${cases.length}`);
+});

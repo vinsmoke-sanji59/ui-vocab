@@ -95,6 +95,7 @@ ui-vocab 磨砂玻璃                   # mixed Chinese/English, colloquial phra
 ui-vocab "从下面滑上来的"            # a whole sentence
 ui-vocab mosha                     # pinyin (full / initials / syllable prefixes)
 ui-vocab msbl                      # 磨砂玻璃
+ui-vocab "a whole sentence" --fuzzy # low-confidence candidates for full sentences (off by default)
 ui-vocab glass --json              # machine-readable (css / tailwind / equiv) for agents
 ui-vocab show conic-border         # one full entry
 ui-vocab list effect               # browse a category

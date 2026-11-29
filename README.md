@@ -86,6 +86,7 @@ ui-vocab 磨砂玻璃                   # 中英混搜，口语也能搜
 ui-vocab "从下面滑上来的"            # 整句描述
 ui-vocab mosha                     # 拼音（全拼 / 首字母 / 音节前缀都行）
 ui-vocab msbl                      # 磨砂玻璃
+ui-vocab "整句描述" --fuzzy         # 整句拿低置信候选（默认关闭：宁可空手，不错配）
 ui-vocab glass --json              # 机器可读输出（含 css / tailwind / equiv），给 agent 用
 ui-vocab show conic-border         # 单条完整词条
 ui-vocab list effect               # 浏览某个分类
