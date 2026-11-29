@@ -1,8 +1,17 @@
 # ui-vocab
 
+[中文](./README.md) · [English](./README.en.md)
+
+![license](https://img.shields.io/badge/license-MIT-blue)
+![node](https://img.shields.io/badge/node-%E2%89%A518-brightgreen)
+![tests](https://img.shields.io/badge/tests-13%20passing-green)
+![terms](https://img.shields.io/badge/terms-61-orange)
+
 > **说出效果名，拿到代码。** 把"那种糊糊的、后面透出来的块"翻译成 `glassmorphism` + `backdrop-filter: blur(12px)`。
 
-做 vibe coding 时最常卡的不是写不出代码，而是**说不出要什么**。这个仓库给 agent（和你自己）一份**以中文口语为入口**的前端术语反查表：60+ 条词条，每条都有规范名、中英别名、CSS、Tailwind、易混辨析、慎用条件。
+做 vibe coding 时最常卡的不是写不出代码，而是**说不出要什么**。这个仓库给 agent（和你自己）一份**以中文口语为入口**的前端术语反查表：61 条词条，每条都有规范名、中英别名、CSS、Tailwind、易混辨析、慎用条件。
+
+![效果预览](./assets/demo.png)
 
 ```bash
 $ ui-vocab 磨砂玻璃
@@ -20,45 +29,55 @@ $ ui-vocab 磨砂玻璃
 
 | 卡点 | 表现 | 机制 |
 |---|---|---|
-| **A. 说不出词** | "那种…有点透明、后面糊糊的块" | SKILL.md 里的**五步追问协议**：元素 → 层级 → 边界 → 质感 → 动效，每步给候选让用户点选 |
-| **B. 说得出模糊词** | "磨砂""发光描边""斑马纹" | **中文别名 → 规范名 → 代码** 映射 + CLI 模糊检索 |
+| **A. 说不出词** | "那种…有点透明、后面糊糊的块" | `SKILL.md` 里的**五步追问协议**：元素 → 层级 → 边界 → 质感 → 动效，每步给候选让你点选 |
+| **B. 说得出模糊词** | "磨砂""发光描边""斑马纹""mosha" | **别名 / 拼音 → 规范名 → 代码** 映射 + CLI 模糊检索 |
 | **C. 说反了** | 你以为叫 popup，其实是 `modal-dialog` / `popover` / `sheet` / `drawer` | 每条词条的 `confusedWith` + `notFor`，专治"名字对、理解错" |
 
 只做词典的项目只覆盖 B，而 A 和 C 才是"指令不精准"的真正来源。
 
 ## 安装
 
-### 作为 agent skill（推荐）
+### 1. 作为 agent skill（推荐）
 
 ```bash
-git clone <this-repo> ~/code/ui-vocab
-~/code/ui-vocab/install.sh          # 软链到 ~/.agents/skills/ui-vocab
+npx skills add vinsmoke-sanji59/ui-vocab
 ```
 
-之后 agent 会在你说"这个效果叫什么"时自动加载它；也可以 `/skill:ui-vocab 磨砂` 强制调用。
+装到项目的 `.agents/skills/ui-vocab`，Codex / Cursor / Gemini CLI / Kimi / Pi 等通用，Claude Code 自动软链。想全局装加 `-g`。
 
-### 作为命令行工具
+也可以用脚本软链到用户级目录：
 
 ```bash
-cd ui-vocab
-npm link          # 全局可用 ui-vocab 命令（零依赖，纯 Node ≥18）
+git clone git@github.com:vinsmoke-sanji59/ui-vocab.git ~/code/ui-vocab
+~/code/ui-vocab/install.sh                 # → ~/.agents/skills/ui-vocab
+~/code/ui-vocab/install.sh --with-cli      # 顺便把 ui-vocab 命令链到 /usr/local/bin
 ```
 
-### 只想看效果长什么样
+装好后 agent 会在你说"这个效果叫什么"时自动加载；也可以强制调用：`/skill:ui-vocab 磨砂`。
+
+### 2. 作为命令行工具
 
 ```bash
-npm run open      # 打开 demo/index.html：所有视觉效果的真实渲染
+git clone git@github.com:vinsmoke-sanji59/ui-vocab.git ~/code/ui-vocab
+cd ~/code/ui-vocab && npm link     # 全局可用 ui-vocab 命令
 ```
+
+### 3. 只想看效果长什么样
+
+```bash
+npm run open      # 打开 demo/index.html：20 个可视效果的真实渲染
+```
+
+**环境要求**：Node ≥ 18，零运行时依赖。只有重新生成拼音表（`npm run build:pinyin`）需要 `python3` + `pypinyin`。
 
 ## 用法
 
 ```bash
-ui-vocab 磨砂玻璃                  # 中英混搜，口语也能搜
-ui-vocab "从下面滑上来的"           # 整句描述
-ui-vocab mosha                    # 拼音（全拼 / 首字母 / 音节前缀都行）
-ui-vocab msbl                     # 磨砂玻璃
-ui-vocab 渐隐 --limit=3            # 控制条数
-ui-vocab glass --json              # 给 agent 用的机器可读输出（含 css/tailwind/equiv）
+ui-vocab 磨砂玻璃                   # 中英混搜，口语也能搜
+ui-vocab "从下面滑上来的"            # 整句描述
+ui-vocab mosha                     # 拼音（全拼 / 首字母 / 音节前缀都行）
+ui-vocab msbl                      # 磨砂玻璃
+ui-vocab glass --json              # 机器可读输出（含 css / tailwind / equiv），给 agent 用
 ui-vocab show conic-border         # 单条完整词条
 ui-vocab list effect               # 浏览某个分类
 ui-vocab fw shadcn                 # shadcn/ui 里对应哪些组件
@@ -66,7 +85,7 @@ ui-vocab show sheet --fw=antd      # 只看某个框架的对应
 ui-vocab alias modal-dialog 弹框    # 给已有词条加一个说法（最常见的维护动作）
 ui-vocab add                       # 交互式登记新词条
 ui-vocab add --from-file=draft.json # 批量登记（agent 用这个）
-ui-vocab check                     # 校验词库（别名冲突、悬空引用、拼音覆盖）
+ui-vocab check                     # 校验词库：别名冲突 / 悬空引用 / 拼音覆盖
 ui-vocab build                     # 由 data/terms.json 重建 references/ 与 demo/
 ```
 
@@ -89,7 +108,7 @@ ui-vocab build                     # 由 data/terms.json 重建 references/ 与 
 
 完整索引：`references/index.md`（一行一条）。分类详情：`references/{category}.md`。
 
-## 三种检索都能命中同一件事
+## 三种检索命中同一件事
 
 ```bash
 $ ui-vocab 磨砂         # 中文口语
@@ -98,18 +117,18 @@ $ ui-vocab glass       # 英文
 → 都是 玻璃拟态 / Glassmorphism
 ```
 
-拼音表 (`data/pinyin.json`, 736 字) 由词库自动生成，支持多音字（`tanchuang` 能命中「弹窗」，因为弹 = dan|tan）。
+拼音表（`data/pinyin.json`，736 字、9KB）由词库自动生成，支持多音字：`tanchuang` 能命中「弹窗」，因为 `弹 = dan|tan`。
 
 ## 框架映射（29 条）
 
-组件类词条带 `equiv`：`原生` / `shadcn/ui` / `Ant Design` / `Element Plus`，写 `null` 就是该框架没有对应。
+组件类词条带 `equiv`：`原生` / `shadcn/ui` / `Ant Design` / `Element Plus`（分别覆盖 13 / 21 / 21 / 20 条），写 `null` 就是该框架没有对应。
 
 ```bash
 $ ui-vocab fw shadcn
-shadcn/ui (12 条有对应)
-  浮层 / 锚定面板  Popover        #popover
-  模态弹窗         Dialog        #modal-dialog
-  侧边抽屉         Sheet         #drawer
+shadcn/ui (21 条有对应)
+  浮层 / 锚定面板  Popover          #popover
+  模态弹窗         Dialog           #modal-dialog
+  侧边抽屉         Sheet            #drawer
   …
 ```
 
@@ -130,6 +149,8 @@ npm run open                      # 看它在 demo 里的真实渲染
 1. **`canonical` 由你拍板**，不要发明行业名；
 2. **你真实说错过的词进 `aliases`**——"弹框"→`modal-dialog` 这种映射比任何标准词表都有用，因为它记录的是你的语言。
 
+字段规则见 `data/schema.md`。
+
 ## 结构
 
 ```
@@ -149,24 +170,41 @@ ui-vocab/
 ├── lib/                  # 加载、模糊匹配、拼音、终端渲染、构建
 ├── scripts/build-pinyin.mjs  # 从词库汉字生成拼音表
 ├── demo/index.html       # 可视化预览（由 terms.json 生成）
+├── evals/evals.json      # 12 条 skill 行为评测用例
 └── test/                 # 13 条回归测试（检索 / 拼音 / 登记校验 / 框架映射）
 ```
 
 ## 与生态里现有 skill 的关系
 
-这个项目不是第一个做"反向查询"的，但它是第一个**以中文口语为入口 + 给可执行代码**的。对比见 `docs/DESIGN.md`，摘要：
+这个项目不是第一个做"反向查询"的，但它是第一个**以中文口语为入口 + 给可执行代码 + 可检索**的。逐条对比见 `docs/DESIGN.md`，摘要：
 
-| | 中文别名 | 给代码 | 可检索 CLI | 可视化 | 自增长 |
-|---|---|---|---|---|---|
-| `emilkowalski/skills@animation-vocabulary` | ✗ | ✗ | ✗ | ✗ | ✗ |
-| `0xposed/skills@interface-vocabulary` | ✗ | ✗ | ✗ | ✗ | ✗ |
-| `bklit-ui@bklit-ui-vocabulary`（仅图表） | ✗ | 仅组件 prop | ✗ | ✗ | ✗ |
-| `anthropics/skills@frontend-design`（画质提升，非命名） | ✗ | ✗ | ✗ | ✗ | ✗ |
-| **ui-vocab** | **✓** | **✓ CSS/TW** | **✓** | **✓** | **✓** |
+| | 中文别名 | 拼音 | 给代码 | 可检索 CLI | 可视化 | 框架映射 | 自增长 |
+|---|---|---|---|---|---|---|---|
+| `emilkowalski/skills@animation-vocabulary`（仅动效） | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| `0xposed/skills@interface-vocabulary` | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| `bklit/bklit-ui@bklit-ui-vocabulary`（仅图表） | ✗ | ✗ | 仅组件 prop | ✗ | ✗ | 自家组件 | ✗ |
+| `bomajosiah/skills@ui-vocabulary` | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| `anthropics/skills@frontend-design`（画质提升，非命名） | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ |
+| **ui-vocab** | **✓** | **✓** | **✓ CSS/TW** | **✓** | **✓** | **✓** | **✓** |
+
+## 致谢
+
+- 反向查询的交互格式（术语前置 + 一句定义 + 易混对比）最早由 Emil Kowalski 的 [animation-vocabulary](https://github.com/emilkowalski/skills) 验证有效；
+- 词条结构里的 `confusedWith` / 静默边界思路参考了 [bklit-ui vocabulary](https://skills.sh/bklit/bklit-ui) 的 glossary 与 evals 组织方式；
+- 拼音表由 [pypinyin](https://github.com/mozillazg/python-pinyin) 生成（仅生成时依赖）。
+
+## 参与贡献
+
+欢迎补词条，尤其是**你真实说错过的说法**：
+
+1. Fork → `npm i` 都不需要（零依赖），直接改 `data/terms.json`；
+2. `npm run add`（交互式）或 `node bin/ui-vocab.mjs alias <id> <别名>`；
+3. `npm run verify`（check + build + test）必须全绿；
+4. PR 里贴一张 `npm run open` 的效果截图，或说明为什么没有视觉效果。
 
 ## Roadmap
 
-- [x] `ui-vocab add` 交互式登记（问答式生成词条）+ `alias` 快速加别名
+- [x] `ui-vocab add` 交互式登记 + `alias` 快速加别名
 - [x] 拼音检索（`mosha` / `msbl` / `tanchuang` 多音字）
 - [x] 框架映射层（原生 / shadcn / Ant Design / Element Plus）
 - [ ] 每条词条配静态截图，便于贴到 PR/issue

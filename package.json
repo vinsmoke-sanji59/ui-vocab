@@ -13,8 +13,10 @@
     "references",
     "demo",
     "scripts",
+    "assets",
     "SKILL.md",
-    "README.md"
+    "README.md",
+    "README.en.md"
   ],
   "scripts": {
     "build": "node lib/build.mjs",
