@@ -1,0 +1,64 @@
+---
+name: ui-vocab
+description: 把模糊的口语/中文样式描述反查成准确的前端术语，并给出可直接用的 CSS/Tailwind。Use when the user asks "这种效果叫什么"、"那个弹出来的框是啥"、describes a UI effect/component/layout/motion without knowing its name, or needs a precise style instruction to hand to an agent.
+---
+
+# ui-vocab
+
+用户说得出**感觉**、说不出**名字**时用这个 skill：先查词库拿到规范名 + 实现，再回到任务。
+
+## 查词顺序（不要跳过第 1 步）
+
+1. **CLI 优先**（最快、最准，词库 60+ 条）：
+   ```bash
+   node <skill-dir>/bin/ui-vocab.mjs 磨砂玻璃        # 中英混搜、口语也行
+   node <skill-dir>/bin/ui-vocab.mjs "从下面滑上来的"
+   node <skill-dir>/bin/ui-vocab.mjs glass --json    # 机器可读，含 css/tailwind
+   node <skill-dir>/bin/ui-vocab.mjs list effect      # 浏览分类
+   ```
+   装了全局命令后可直接 `ui-vocab 磨砂玻璃`。
+2. CLI 无命中 → 读 `references/index.md`（一行一条的紧凑索引，代价小）。
+3. 需要上下文或做辨析 → 读对应分类文件 `references/{effect,component,layout,typography,motion,state}.md`。
+
+**不要凭记忆编术语。** 词库没有的，明确说"词库里没有"，给最接近的近似名，并说明是近似。
+
+## 回答格式
+
+用户只问"叫什么"时，**先给名字**，3 行以内：
+
+```
+**玻璃拟态**（Glassmorphism）
+半透明面板 + 背景模糊，让下层内容透出来但看不清细节。
+易混：半透明填充（只有半透明没有模糊）
+```
+
+用户要落地时，再补 `css` / `tailwind` 两行，并**主动提一句易混项**——用户的真实错误通常是"说反了"，不是"不知道词"。
+
+## 用户描述不出来时：追问协议
+
+别猜一次。按顺序收敛，**每步给 2–3 个候选让用户点选**（比让他描述快得多）：
+
+1. **是什么** → 弹层 / 容器块 / 列表项 / 输入类 / 导航 / 反馈提示
+2. **层级** → 内联 / 锚定浮层（popover·tooltip·hovercard）/ 模态（dialog·sheet·drawer）/ 全局（toast·banner）
+3. **边界** → 无描边 / 1px 发丝边 / 渐变描边 / 发光描边 / 投影（几层）
+4. **质感** → 纯色 / 半透明 / 模糊 / 渐变 / 噪点 / 纹理
+5. **动效** → 无 / 缓动（进场 ease-out、出场 ease-in）/ 弹簧 / 级联 stagger / 滚动触发
+
+第 2 步是收敛弹层的万能钥匙：90% 的"那个弹出来的框"都能归到 popover / tooltip / hovercard / dialog / sheet / drawer 之一。
+
+## 遇到词库没有的新词
+
+任务结束时**必须登记**，否则这个 skill 一个月就废了：
+
+1. 在 `<skill-dir>/data/terms.json` 的 `terms` 里追加一条（字段见 `data/schema.md`）。
+2. `node <skill-dir>/bin/ui-vocab.mjs check` —— 必过（别名冲突、悬空引用会报）。
+3. `node <skill-dir>/bin/ui-vocab.mjs build` —— 重建 `references/` 与 `demo/`。
+4. 向用户报告：新增了哪几条、`canonical` 是否由他确认。
+
+`canonical` 由**用户**拍板，不要自己发明行业名；用户的口语进 `aliases`，这是词库唯一的真值来源。
+
+## 边界
+
+- 只负责**命名 + 落地片段**，不做整体设计评审、不改动与本次命名无关的代码。
+- 词条里的 `notFor` 要当真：它记录的是"这个效果在什么情况下会翻车"，比定义更有价值。
+- 效果能不能看，交给 `demo/index.html`（`node bin/ui-vocab.mjs open`），不要在回答里用文字描述视觉。

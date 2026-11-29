@@ -1,0 +1,1486 @@
+{
+  "version": 1,
+  "categories": {
+    "effect": {
+      "label": "质感 / 效果",
+      "desc": "表面处理：模糊、渐变、描边、投影、纹理"
+    },
+    "component": {
+      "label": "组件 / 模式",
+      "desc": "弹层、浮层、输入、导航、反馈等界面构件"
+    },
+    "layout": {
+      "label": "布局",
+      "desc": "排布方式：网格、分栏、吸附、通栏"
+    },
+    "typography": {
+      "label": "排版",
+      "desc": "字体度量与文字处理"
+    },
+    "motion": {
+      "label": "动效",
+      "desc": "缓动、编排、转场、物理手感"
+    },
+    "state": {
+      "label": "状态",
+      "desc": "交互反馈与加载/空/禁用等状态"
+    }
+  },
+  "terms": [
+    {
+      "id": "glassmorphism",
+      "category": "effect",
+      "canonical": "Glassmorphism",
+      "zh": "玻璃拟态",
+      "aliases": [
+        "磨砂玻璃",
+        "毛玻璃",
+        "半透明模糊",
+        "磨砂卡片",
+        "frosted glass",
+        "glass",
+        "glassmorphic",
+        "vibrancy",
+        "亚克力"
+      ],
+      "oneLine": "半透明面板 + 背景模糊，让下层内容透出来但看不清细节。",
+      "css": "background: rgb(255 255 255 / 0.6); backdrop-filter: blur(12px) saturate(180%); border: 1px solid rgb(255 255 255 / 0.25); box-shadow: 0 8px 32px rgb(0 0 0 / 0.12);",
+      "tailwind": "bg-white/60 backdrop-blur-md backdrop-saturate-150 border border-white/25 shadow-lg",
+      "confusedWith": [
+        {
+          "id": "translucent-fill",
+          "note": "只有半透明没有模糊，下层内容清晰可读"
+        },
+        {
+          "id": "neumorphism",
+          "note": "靠内外双向阴影做出凸起，不是模糊"
+        }
+      ],
+      "notFor": "纯色/深色背景上几乎不可见（背后没有可模糊的内容）；每层都在采样背景，叠多层会掉帧；截图里看不出效果。"
+    },
+    {
+      "id": "translucent-fill",
+      "category": "effect",
+      "canonical": "Translucent fill",
+      "zh": "半透明填充",
+      "aliases": [
+        "半透明底色",
+        "透明背景块",
+        "alpha 填充",
+        "semi-transparent"
+      ],
+      "oneLine": "只降低背景不透明度，不做模糊，能看清背后内容。",
+      "css": "background: rgb(255 255 255 / 0.75); border: 1px solid rgb(0 0 0 / 0.06);",
+      "tailwind": "bg-white/75 border border-black/5",
+      "confusedWith": [
+        {
+          "id": "glassmorphism",
+          "note": "玻璃拟态额外有 backdrop-filter 模糊"
+        }
+      ],
+      "notFor": "放在复杂纹理/图片上会变得不可读，需要加模糊或加不透明度。"
+    },
+    {
+      "id": "neumorphism",
+      "category": "effect",
+      "canonical": "Neumorphism",
+      "zh": "拟态 / 软拟物",
+      "aliases": [
+        "拟态",
+        "软拟物",
+        "凸起按钮",
+        "凹陷面板",
+        "soft ui",
+        "粘土感"
+      ],
+      "oneLine": "同色背景 + 一明一暗两道方向相反的阴影，做出被压出来或按下去的错觉。",
+      "css": "background: #e8eaf0; border-radius: 16px; box-shadow: 6px 6px 12px #c5c8d2, -6px -6px 12px #ffffff;",
+      "tailwind": "bg-[#e8eaf0] rounded-2xl shadow-[6px_6px_12px_#c5c8d2,-6px_-6px_12px_#ffffff]",
+      "confusedWith": [
+        {
+          "id": "layered-shadow",
+          "note": "普通分层投影方向一致、背景不同色"
+        }
+      ],
+      "notFor": "对比度极低，不满足 WCAG，别用在可点击的次要操作上；深色模式几乎无法适配；不适合正文信息密集界面。"
+    },
+    {
+      "id": "neubrutalism",
+      "category": "effect",
+      "canonical": "Neubrutalism",
+      "zh": "新粗野主义",
+      "aliases": [
+        "粗黑边",
+        "野蛮主义",
+        "硬边投影",
+        "零圆角大色块",
+        "brutalist"
+      ],
+      "oneLine": "大色块 + 粗黑描边 + 无模糊的硬边投影，刻意粗糙。",
+      "css": "background: #ffd93d; border: 3px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #000;",
+      "tailwind": "bg-[#ffd93d] border-[3px] border-black rounded-none shadow-[4px_4px_0_#000]",
+      "confusedWith": [
+        {
+          "id": "neumorphism",
+          "note": "拟态是软阴影无描边，这里是纯黑硬描边"
+        }
+      ],
+      "notFor": "信息密集后台系统里噪声太大；3px 描边在小尺寸控件上会压垮字形。"
+    },
+    {
+      "id": "aurora-glow",
+      "category": "effect",
+      "canonical": "Aurora / ambient glow",
+      "zh": "弥散辉光",
+      "aliases": [
+        "极光",
+        "柔光团",
+        "背景光斑",
+        "光晕背景",
+        "弥散光",
+        "ambient light",
+        "glow blob"
+      ],
+      "oneLine": "几个大模糊的彩色圆形光斑铺在背景上，形成柔和的范围光。",
+      "css": "background: radial-gradient(60% 60% at 25% 25%, rgb(124 58 237 / 0.55), transparent 70%), radial-gradient(55% 55% at 78% 62%, rgb(6 182 212 / 0.45), transparent 70%), #0b0b12;",
+      "tailwind": "relative before:absolute before:inset-0 before:rounded-full before:bg-violet-500/40 before:blur-3xl",
+      "confusedWith": [
+        {
+          "id": "mesh-gradient",
+          "note": "mesh 是均匀铺满的多点渐变，辉光是有明确光斑位置的"
+        }
+      ],
+      "notFor": "会和前景文字抢注意力，正文上要压到 10% 以内不透明度；blur-3xl 大面积会显著增加合成开销。"
+    },
+    {
+      "id": "mesh-gradient",
+      "category": "effect",
+      "canonical": "Mesh gradient",
+      "zh": "网格渐变",
+      "aliases": [
+        "多点渐变",
+        "网格渐变背景",
+        "弥散渐变",
+        "mesh background",
+        "渐变网格"
+      ],
+      "oneLine": "用 3～5 个径向渐变叠出无方向感的过渡底图。",
+      "css": "background-image: radial-gradient(at 12% 18%, #6366f1 0, transparent 55%), radial-gradient(at 82% 12%, #06b6d4 0, transparent 50%), radial-gradient(at 55% 88%, #f472b6 0, transparent 55%), radial-gradient(at 92% 78%, #fbbf24 0, transparent 45%);",
+      "tailwind": "bg-[radial-gradient(at_12%_18%,#6366f1_0,transparent_55%),radial-gradient(at_82%_12%,#06b6d4_0,transparent_50%),radial-gradient(at_55%_88%,#f472b6_0,transparent_55%)]",
+      "confusedWith": [
+        {
+          "id": "aurora-glow",
+          "note": "meshe 铺满全屏，辉光是离散光斑 + 模糊"
+        }
+      ],
+      "notFor": "Tailwind 任意值写法极长且难改，超过 3 个色点建议写成 CSS 变量或伪元素。"
+    },
+    {
+      "id": "noise-texture",
+      "category": "effect",
+      "canonical": "Noise / grain",
+      "zh": "噪点纹理",
+      "aliases": [
+        "颗粒感",
+        "噪点",
+        "胶片颗粒",
+        "磨砂质感",
+        "grain",
+        "dither"
+      ],
+      "oneLine": "叠一层低不透明度噪点，消掉渐变的塑料感并掩盖色带。",
+      "css": "background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E\");",
+      "tailwind": "[background-image:url('data:image/svg+xml,...')]",
+      "confusedWith": [],
+      "notFor": "feTurbulence 在低端机上渲染有成本，优先用固定尺寸的噪声 PNG 平铺；不要叠在文字上。"
+    },
+    {
+      "id": "inner-glow",
+      "category": "effect",
+      "canonical": "Inner glow",
+      "zh": "内发光",
+      "aliases": [
+        "内阴影",
+        "内亮边",
+        "内发光描边",
+        "inset glow",
+        "内部高光"
+      ],
+      "oneLine": "inset 阴影在元素内侧打一圈光，让面板像被从后方照亮。",
+      "css": "box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 24px rgb(99 102 241 / 0.35);",
+      "tailwind": "shadow-[inset_0_1px_0_rgb(255_255_255/0.12),inset_0_0_24px_rgb(99_102_241/0.35)]",
+      "confusedWith": [
+        {
+          "id": "layered-shadow",
+          "note": "分层投影在元素外侧"
+        },
+        {
+          "id": "hairline-border",
+          "note": "发丝边是均匀硬线，内发光有衰减"
+        }
+      ],
+      "notFor": "小尺寸控件上会糊掉边界，此时用 hairline border。"
+    },
+    {
+      "id": "gradient-border",
+      "category": "effect",
+      "canonical": "Gradient border",
+      "zh": "渐变描边",
+      "aliases": [
+        "彩色边框",
+        "渐变边框",
+        "流光边框(静态)",
+        "gradient stroke"
+      ],
+      "oneLine": "双层 background（padding-box + border-box）实现真正的渐变边线。",
+      "css": "border: 1px solid transparent; border-radius: 12px; background: linear-gradient(#0b0b12, #0b0b12) padding-box, linear-gradient(120deg, #6366f1, #06b6d4) border-box;",
+      "tailwind": "border border-transparent rounded-xl [background:linear-gradient(#0b0b12,#0b0b12)_padding-box,linear-gradient(120deg,#6366f1,#06b6d4)_border-box]",
+      "confusedWith": [
+        {
+          "id": "conic-border",
+          "note": "conic 是绕圈旋转的动效边框"
+        },
+        {
+          "id": "spotlight-hover",
+          "note": "光斑描边只在光标附近亮"
+        }
+      ],
+      "notFor": "padding-box 那层必须是不透明色，玻璃/半透明面板上会失效；border-radius 两层要一致。"
+    },
+    {
+      "id": "spotlight-hover",
+      "category": "effect",
+      "canonical": "Spotlight (cursor-follow)",
+      "zh": "光标跟随光斑",
+      "aliases": [
+        "鼠标聚光",
+        "跟随动效",
+        "光斑悬停",
+        "spotlight card",
+        "探照灯效果"
+      ],
+      "oneLine": "用 CSS 变量记录指针位置，radial-gradient 在光标处点亮一小片。",
+      "css": "background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.12), transparent 70%);",
+      "tailwind": "[background:radial-gradient(240px_circle_at_var(--mx)_var(--my),rgb(255_255_255/0.12),transparent_70%)]",
+      "confusedWith": [
+        {
+          "id": "spotlight-tour",
+          "note": "引导用的整页压暗高亮是另一回事"
+        }
+      ],
+      "notFor": "必须由 JS 在 pointermove 里写 --mx/--my，纯 CSS 做不到；移动端无意义，用 :hover 媒体查询关掉。"
+    },
+    {
+      "id": "conic-border",
+      "category": "effect",
+      "canonical": "Conic spinning border",
+      "zh": "旋转渐变描边",
+      "aliases": [
+        "AI 加载边框",
+        "旋转流光边框",
+        "跑马灯边框",
+        "spinning border",
+        "呼吸边框"
+      ],
+      "oneLine": "conic-gradient 绕圈旋转 + mask 挖空中间，做出沿边框跑动的光。",
+      "css": "@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; } .x { border: 2px solid transparent; border-radius: 12px; background: conic-gradient(from var(--a), transparent 0 60%, #6366f1 80%, transparent 100%) border-box; animation: spin 2.4s linear infinite; } .x::after { content: ''; position: absolute; inset: 2px; border-radius: 10px; background: #0b0b12; } @keyframes spin { to { --a: 360deg; } }",
+      "tailwind": "较复杂，建议落地为组件 CSS",
+      "confusedWith": [
+        {
+          "id": "gradient-border",
+          "note": "静态渐变边不旋转、无动画"
+        }
+      ],
+      "notFor": "@property 需要 Chrome 85+/Safari 16.4+；无限动画持续占合成线程，列表里不要批量用；必须尊重 prefers-reduced-motion。"
+    },
+    {
+      "id": "masked-fade",
+      "category": "effect",
+      "canonical": "Masked fade (edge fade)",
+      "zh": "边缘渐隐",
+      "aliases": [
+        "两端渐隐",
+        "淡出遮罩",
+        "渐隐文字",
+        "fade mask",
+        "边缘羽化",
+        "渐隐滚动区"
+      ],
+      "oneLine": "mask-image 线性渐变把元素的上下/左右边缘吃掉，暗示内容还在延伸。",
+      "css": "mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);",
+      "tailwind": "[mask-image:linear-gradient(to_bottom,transparent,#000_16px,#000_calc(100%-16px),transparent)]",
+      "confusedWith": [
+        {
+          "id": "scroll-shadow",
+          "note": "滚动阴影只提示“可滚动”，不隐藏内容"
+        },
+        {
+          "id": "line-clamp",
+          "note": "line-clamp 是文字截断加省略号"
+        }
+      ],
+      "notFor": "mask 会创建新层，长列表里慎用；打印/导出时内容真的丢，别用在必须可复制的文本上。"
+    },
+    {
+      "id": "scroll-shadow",
+      "category": "effect",
+      "canonical": "Scroll shadow",
+      "zh": "滚动阴影",
+      "aliases": [
+        "滚动边缘阴影",
+        "可滚动提示",
+        "上下渐隐阴影",
+        "scroll hint"
+      ],
+      "oneLine": "顶部/底部出现内阴影，告诉用户“这里还能滚”。",
+      "css": "background: linear-gradient(#fff 30%, rgb(255 255 255 / 0)) center top, linear-gradient(rgb(255 255 255 / 0), #fff 70%) center bottom, radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.18), transparent) center top, radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.18), transparent) center bottom; background-repeat: no-repeat; background-size: 100% 40px, 100% 40px, 100% 14px, 100% 14px; background-attachment: local, local, scroll, scroll;",
+      "tailwind": "建议封装成 .scroll-shadow 工具类",
+      "confusedWith": [
+        {
+          "id": "masked-fade",
+          "note": "渐隐是真的把内容擦掉，滚动阴影只是加视觉提示"
+        }
+      ],
+      "notFor": "背景必须和父级同色，否则会出现色块；深色模式要重写 4 个渐变。"
+    },
+    {
+      "id": "hairline-border",
+      "category": "effect",
+      "canonical": "Hairline border",
+      "zh": "发丝边",
+      "aliases": [
+        "1px 细边",
+        "细描边",
+        "半透明描边",
+        "细分隔线",
+        "hairline divider"
+      ],
+      "oneLine": "一个物理像素级的细描边，用半透明色而不是实色灰。",
+      "css": "box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);",
+      "tailwind": "ring-1 ring-inset ring-black/8",
+      "confusedWith": [
+        {
+          "id": "inner-glow",
+          "note": "发丝边无衰减、无颜色扩散"
+        }
+      ],
+      "notFor": "不要用 border 做（占布局导致尺寸抖动），用 inset shadow 或 ring；实色灰在深色模式下一换就崩。"
+    },
+    {
+      "id": "layered-shadow",
+      "category": "effect",
+      "canonical": "Layered elevation shadow",
+      "zh": "分层投影",
+      "aliases": [
+        "多层阴影",
+        "真实投影",
+        "高度阴影",
+        "elevation",
+        "柔和投影"
+      ],
+      "oneLine": "2～4 层不同半径不同不透明度的阴影叠加，模拟真实受光。",
+      "css": "box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 8px rgb(0 0 0 / 0.06), 0 12px 24px rgb(0 0 0 / 0.08);",
+      "tailwind": "shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_8px_rgb(0_0_0/0.06),0_12px_24px_rgb(0_0_0/0.08)]",
+      "confusedWith": [
+        {
+          "id": "inner-glow",
+          "note": "内发光在元素内侧"
+        }
+      ],
+      "notFor": "单层大模糊阴影最假，agent 默认常这么写；深色模式下阴影要换成浅色外发光，否则完全看不见。"
+    },
+    {
+      "id": "popover",
+      "category": "component",
+      "canonical": "Popover",
+      "zh": "浮层 / 锚定面板",
+      "aliases": [
+        "气泡卡片",
+        "浮层",
+        "下拉面板",
+        "小浮窗",
+        "锚定弹层",
+        "弹出面板",
+        "popup panel",
+        "下拉浮层",
+        "层叠面板"
+      ],
+      "oneLine": "锚定在触发元素旁的非模态浮层，里面可以放链接和控件。",
+      "css": "position: absolute; inset-inline-start: 0; top: calc(100% + 8px); z-index: 50; border-radius: 12px; background: #fff; border: 1px solid rgb(0 0 0 / 0.08); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); padding: 12px;",
+      "tailwind": "absolute left-0 top-[calc(100%+8px)] z-50 rounded-xl border border-black/8 bg-white p-3 shadow-xl",
+      "confusedWith": [
+        {
+          "id": "tooltip",
+          "note": "tooltip 纯文本、不可交互、hover 触发"
+        },
+        {
+          "id": "hovercard",
+          "note": "hovercard 也是 hover 触发但内容可交互"
+        },
+        {
+          "id": "modal-dialog",
+          "note": "弹窗拦截整页交互，浮层不拦截"
+        }
+      ],
+      "notFor": "在 overflow:hidden 祖先里会被裁掉；贴近视口边缘要翻转到另一侧，天然绝对定位做不到。"
+    },
+    {
+      "id": "tooltip",
+      "category": "component",
+      "canonical": "Tooltip",
+      "zh": "提示气泡",
+      "aliases": [
+        "悬浮提示",
+        "文字提示",
+        "小提示框",
+        "hover 提示",
+        "title 提示"
+      ],
+      "oneLine": "悬停/聚焦时出现的纯文本提示，不可交互，不放链接和按钮。",
+      "css": "position: absolute; z-index: 60; padding: 4px 8px; border-radius: 6px; background: rgb(17 17 17 / 0.92); color: #fff; font-size: 12px; white-space: nowrap;",
+      "tailwind": "absolute z-60 rounded-md bg-neutral-900/92 px-2 py-1 text-xs text-white whitespace-nowrap",
+      "confusedWith": [
+        {
+          "id": "popover",
+          "note": "浮层可交互、常驻，点开才出现"
+        },
+        {
+          "id": "info-tip",
+          "note": "带 ⓘ 按钮点开解释的叫 info tip / toggletip"
+        }
+      ],
+      "notFor": "移动端没有 hover，必须有替代；不要把重要信息只放 tooltip 里（触屏用户永远看不到）。"
+    },
+    {
+      "id": "info-tip",
+      "category": "component",
+      "canonical": "Info tip / toggletip",
+      "zh": "说明气泡",
+      "aliases": [
+        "i 图标点开解释",
+        "帮助提示",
+        "问号提示",
+        "上下文帮助",
+        "toggletip"
+      ],
+      "oneLine": "一个 ⓘ 按钮，点击/聚焦打开一小段解释，不是 hover 的 tooltip。",
+      "css": "button[aria-expanded] + [role=tooltip] { position: absolute; max-width: 240px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid rgb(0 0 0 / 0.1); box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); font-size: 12px; }",
+      "tailwind": "absolute max-w-60 rounded-lg border border-black/10 bg-white px-2.5 py-2 text-xs shadow-lg",
+      "confusedWith": [
+        {
+          "id": "tooltip",
+          "note": "tooltip 纯 hover，触屏不可达"
+        }
+      ],
+      "notFor": "它说明的是“术语/格式不直观”的东西；用来解释显而易见的按钮就是噪声。"
+    },
+    {
+      "id": "hovercard",
+      "category": "component",
+      "canonical": "Hover card",
+      "zh": "悬浮预览卡",
+      "aliases": [
+        "悬停卡片",
+        "预览浮卡",
+        "头像悬停卡",
+        "profile card"
+      ],
+      "oneLine": "悬停触发的浮层，但内容可交互（可以点进去），和 tooltip 不是一类。",
+      "css": "position: absolute; z-index: 50; width: 280px; padding: 12px; border-radius: 12px; background: #fff; box-shadow: 0 12px 32px rgb(0 0 0 / 0.16);",
+      "tailwind": "absolute z-50 w-70 rounded-xl bg-white p-3 shadow-2xl",
+      "confusedWith": [
+        {
+          "id": "tooltip",
+          "note": "tooltip 不可交互"
+        },
+        {
+          "id": "popover",
+          "note": "hovercard 由悬停触发，无点击"
+        }
+      ],
+      "notFor": "移动端不可用；需要延迟出现 + 移入浮层不消失，纯 CSS hover 很难做稳。"
+    },
+    {
+      "id": "modal-dialog",
+      "category": "component",
+      "canonical": "Modal dialog",
+      "zh": "模态弹窗",
+      "aliases": [
+        "弹窗",
+        "模态框",
+        "居中对话框",
+        "带遮罩弹层",
+        "确认弹窗",
+        "modal",
+        "popup",
+        "弹框",
+        "弹出框",
+        "对话框",
+        "遮罩弹窗",
+        "蒙层",
+        "modal 弹窗"
+      ],
+      "oneLine": "居中浮在页面之上、遮罩背景、拦截其余交互，直到关闭。",
+      "css": "position: fixed; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 0.5); backdrop-filter: blur(2px);",
+      "tailwind": "fixed inset-0 grid place-items-center bg-black/50 backdrop-blur-sm",
+      "confusedWith": [
+        {
+          "id": "drawer",
+          "note": "抽屉从侧边推入，通常不完全拦截"
+        },
+        {
+          "id": "sheet",
+          "note": "底部弹层从下方升起，移动端常用"
+        },
+        {
+          "id": "popover",
+          "note": "浮层不遮挡整页"
+        }
+      ],
+      "notFor": "能用内联/抽屉解决的别用弹窗；弹窗必须处理焦点陷阱、Esc、滚动锁、aria-modal，缺一样就是无障碍 bug。"
+    },
+    {
+      "id": "drawer",
+      "category": "component",
+      "canonical": "Drawer",
+      "zh": "侧边抽屉",
+      "aliases": [
+        "侧滑面板",
+        "侧边栏弹层",
+        "从右边滑出",
+        "侧推面板",
+        "side panel",
+        "抽屉菜单"
+      ],
+      "oneLine": "从视口侧边推入的面板，页面的其余部分一般仍然可见。",
+      "css": "position: fixed; inset-block: 0; inset-inline-end: 0; width: min(420px, 90vw); background: #fff; box-shadow: -8px 0 32px rgb(0 0 0 / 0.16); transform: translateX(100%); transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);",
+      "tailwind": "fixed inset-y-0 right-0 w-[min(420px,90vw)] bg-white shadow-2xl transition-transform duration-240",
+      "confusedWith": [
+        {
+          "id": "sheet",
+          "note": "sheet 从底部升起，抽屉从侧边"
+        }
+      ],
+      "notFor": "宽屏上从右侧推入 + 遮罩 ≈ 换个位置的弹窗，注意别和 popover 混着用。"
+    },
+    {
+      "id": "sheet",
+      "category": "component",
+      "canonical": "Bottom sheet",
+      "zh": "底部弹层",
+      "aliases": [
+        "底部抽屉",
+        "半屏弹层",
+        "从下面滑上来",
+        "action sheet",
+        "底部卡片",
+        "底部弹出",
+        "bottom card"
+      ],
+      "oneLine": "从屏幕底部升起的面板，移动端代替弹窗和下拉菜单。",
+      "css": "position: fixed; inset-inline: 0; bottom: 0; border-radius: 16px 16px 0 0; background: #fff; padding: 16px; box-shadow: 0 -8px 32px rgb(0 0 0 / 0.16);",
+      "tailwind": "fixed inset-x-0 bottom-0 rounded-t-2xl bg-white p-4 shadow-[0_-8px_32px_rgb(0_0_0/0.16)]",
+      "confusedWith": [
+        {
+          "id": "drawer",
+          "note": "抽屉在侧边"
+        },
+        {
+          "id": "modal-dialog",
+          "note": "弹窗居中并完全拦截，sheet 从底部且常可拖拽关闭"
+        }
+      ],
+      "notFor": "桌面端从底部弹很怪，桌面用 popover/弹窗；要处理拖拽关闭与安全区（env(safe-area-inset-bottom)）。"
+    },
+    {
+      "id": "command-palette",
+      "category": "component",
+      "canonical": "Command palette",
+      "zh": "命令面板",
+      "aliases": [
+        "⌘K 面板",
+        "快捷搜索浮层",
+        "全局搜索弹层",
+        "cmdk",
+        "命令搜索"
+      ],
+      "oneLine": "键盘唤起的全屏搜索浮层，用来执行命令或跳转。",
+      "css": "position: fixed; inset: 0; display: grid; place-items: start center; padding-top: 12vh; background: rgb(0 0 0 / 0.4);",
+      "tailwind": "fixed inset-0 grid place-items-start justify-center pt-[12vh] bg-black/40",
+      "confusedWith": [
+        {
+          "id": "modal-dialog",
+          "note": "命令面板是弹窗的特定形态，核心是搜索 + 键盘导航"
+        }
+      ],
+      "notFor": "必须实现上下键 + 回车 + Esc，只做个输入框不叫命令面板。"
+    },
+    {
+      "id": "popconfirm",
+      "category": "component",
+      "canonical": "Popconfirm",
+      "zh": "气泡确认",
+      "aliases": [
+        "二次确认气泡",
+        "删除确认浮层",
+        "就地确认",
+        "inline confirm"
+      ],
+      "oneLine": "点删除后在原地弹出一个带确认按钮的小气泡，而不是整页弹窗。",
+      "css": "position: absolute; z-index: 60; max-width: 240px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid rgb(0 0 0 / 0.08); box-shadow: 0 8px 24px rgb(0 0 0 / 0.14);",
+      "tailwind": "absolute z-60 max-w-60 rounded-[10px] border border-black/8 bg-white px-3 py-2.5 shadow-xl",
+      "confusedWith": [
+        {
+          "id": "modal-dialog",
+          "note": "弹窗会打断整页，适用于不可逆重操作"
+        }
+      ],
+      "notFor": "不可逆的重操作（删账号、删库）仍应用弹窗，气泡太轻。"
+    },
+    {
+      "id": "toast",
+      "category": "component",
+      "canonical": "Toast",
+      "zh": "轻提示",
+      "aliases": [
+        "消息提示",
+        "浮动通知",
+        "右上角提示",
+        "snackbar",
+        "操作成功提示",
+        "提示消息",
+        "顶部飘出的提示"
+      ],
+      "oneLine": "非阻塞、自动消失的短消息，常带撤销。",
+      "css": "position: fixed; inset-block-end: 16px; inset-inline-end: 16px; z-index: 70; padding: 10px 14px; border-radius: 10px; background: #111; color: #fff; box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);",
+      "tailwind": "fixed bottom-4 right-4 z-70 rounded-[10px] bg-neutral-900 px-3.5 py-2.5 text-white shadow-2xl",
+      "confusedWith": [
+        {
+          "id": "banner",
+          "note": "banner 是常驻通栏，不自动消失"
+        },
+        {
+          "id": "inline-alert",
+          "note": "内联提示留在页面内容里"
+        }
+      ],
+      "notFor": "报错信息不能只靠 toast（会消失、屏幕阅读器可能漏读），要同时留在页面里；同时最多 1～3 条。"
+    },
+    {
+      "id": "banner",
+      "category": "component",
+      "canonical": "Banner",
+      "zh": "通栏提示条",
+      "aliases": [
+        "全局提示条",
+        "顶部横幅提示",
+        "系统公告条",
+        "system alert"
+      ],
+      "oneLine": "横跨内容区的常驻提示条，用于应用级状态（只读模式、故障中）。",
+      "css": "display: flex; gap: 8px; align-items: center; padding: 8px 16px; background: #fef3c7; color: #78350f; border-bottom: 1px solid rgb(0 0 0 / 0.06);",
+      "tailwind": "flex items-center gap-2 border-b border-black/6 bg-amber-100 px-4 py-2 text-amber-900",
+      "confusedWith": [
+        {
+          "id": "toast",
+          "note": "toast 自动消失、单个操作级"
+        },
+        {
+          "id": "inline-alert",
+          "note": "内联提示只影响它所在的那块内容"
+        }
+      ],
+      "notFor": "常规操作反馈不要上通栏，会永久占掉一条高度。"
+    },
+    {
+      "id": "inline-alert",
+      "category": "component",
+      "canonical": "Inline alert",
+      "zh": "内联提示",
+      "aliases": [
+        "页面内提示块",
+        "提示条",
+        "callout",
+        "notice",
+        "说明块"
+      ],
+      "oneLine": "嵌在页面内容里的提示块，解释这块内容的状况。",
+      "css": "display: flex; gap: 8px; padding: 12px; border-radius: 10px; border: 1px solid rgb(239 68 68 / 0.24); background: rgb(239 68 68 / 0.08); color: #7f1d1d;",
+      "tailwind": "flex gap-2 rounded-[10px] border border-red-500/24 bg-red-500/8 p-3 text-red-900",
+      "confusedWith": [
+        {
+          "id": "banner",
+          "note": "banner 是整页级、通栏"
+        }
+      ],
+      "notFor": "每条字段错误都塞一个 alert 会淹没表单，字段级错误用内联校验文案。"
+    },
+    {
+      "id": "chip",
+      "category": "component",
+      "canonical": "Chip",
+      "zh": "胶囊标签 / 筛选块",
+      "aliases": [
+        "标签胶囊",
+        "筛选标签",
+        "多选块",
+        "tag",
+        "pill",
+        "滤镜标签"
+      ],
+      "oneLine": "紧凑的、可交互或可删除的小块，用于筛选、选中或多选。",
+      "css": "display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid rgb(0 0 0 / 0.12); background: #fff; font-size: 12px;",
+      "tailwind": "inline-flex items-center gap-1.5 h-7 rounded-full border border-black/12 bg-white px-2.5 text-xs",
+      "confusedWith": [
+        {
+          "id": "badge",
+          "note": "badge 只显示状态/数量，不可点不可删"
+        },
+        {
+          "id": "segmented-control",
+          "note": "分段控件是单选互斥，chip 可多选"
+        }
+      ],
+      "notFor": "只读状态别做成 chip，用户会试图点它。"
+    },
+    {
+      "id": "badge",
+      "category": "component",
+      "canonical": "Badge",
+      "zh": "徽标 / 状态标签",
+      "aliases": [
+        "角标",
+        "状态标签",
+        "数量标记",
+        "小标签",
+        "lozenge"
+      ],
+      "oneLine": "紧邻内容的小标记，显示状态或计数，不可交互。",
+      "css": "display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 6px; background: rgb(99 102 241 / 0.12); color: #4338ca; font-size: 11px; font-weight: 500;",
+      "tailwind": "inline-flex items-center h-4.5 rounded-md bg-indigo-500/12 px-1.5 text-[11px] font-medium text-indigo-700",
+      "confusedWith": [
+        {
+          "id": "chip",
+          "note": "chip 可点可选可删"
+        }
+      ],
+      "notFor": "用颜色区分状态时一定要带文字，纯色点对新用户无意义。"
+    },
+    {
+      "id": "segmented-control",
+      "category": "component",
+      "canonical": "Segmented control",
+      "zh": "分段控件",
+      "aliases": [
+        "按钮组切换",
+        "分段选择器",
+        "iOS 分段器",
+        "tab 切换按钮",
+        "toggle group"
+      ],
+      "oneLine": "一排互斥按钮，选中项用一块滑块背景标出。",
+      "css": "display: inline-flex; padding: 3px; border-radius: 10px; background: rgb(0 0 0 / 0.06); gap: 2px;",
+      "tailwind": "inline-flex gap-0.5 rounded-[10px] bg-black/6 p-[3px]",
+      "confusedWith": [
+        {
+          "id": "tabs",
+          "note": "tabs 切换的是内容区，分段控件切换的是同一视图的视图模式"
+        }
+      ],
+      "notFor": "选项超过 5 个或文字较长时改下拉；它不做多选。"
+    },
+    {
+      "id": "tabs",
+      "category": "component",
+      "canonical": "Tabs",
+      "zh": "标签页",
+      "aliases": [
+        "页签切换",
+        "选项卡",
+        "标签切换",
+        "多标签页",
+        "tab nav"
+      ],
+      "oneLine": "一排互斥的标签，切换的是下方的内容区。",
+      "css": "display: flex; gap: 4px; border-bottom: 1px solid rgb(0 0 0 / 0.08); .tab[aria-selected='true'] { border-bottom: 2px solid #6366f1; }",
+      "tailwind": "flex gap-1 border-b border-black/8 [&>[aria-selected=true]]:border-b-2 [&>[aria-selected=true]]:border-indigo-500",
+      "confusedWith": [
+        {
+          "id": "segmented-control",
+          "note": "分段控件切换同一视图的模式，不换内容区"
+        }
+      ],
+      "notFor": "超过 5～7 个标签改侧边导航；必须实现键盘左右键与 aria-controls，否则只是长得像 tab。"
+    },
+    {
+      "id": "spotlight-tour",
+      "category": "component",
+      "canonical": "Spotlight tour / coach mark",
+      "zh": "引导高亮",
+      "aliases": [
+        "新手引导",
+        "压暗高亮元素",
+        "引导气泡",
+        "步骤引导",
+        "product tour",
+        "coach mark",
+        "onboarding 遮罩"
+      ],
+      "oneLine": "整页压暗、只留一块区域亮着，旁边配一句说明，逐步教新用户。",
+      "css": "/* 整页压暗 + 挖洞： */ overlay { position: fixed; inset: 0; background: rgb(0 0 0 / 0.55); mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px)); }",
+      "tailwind": "fixed inset-0 bg-black/55 [mask-image:radial-gradient(circle_at_var(--x)_var(--y),transparent_var(--r),#000_calc(var(--r)+1px))]",
+      "confusedWith": [
+        {
+          "id": "spotlight-hover",
+          "note": "那是卡片上的光标光斑装饰，这是真的引导流程"
+        }
+      ],
+      "notFor": "超过 3～4 步没人看，且必须可跳过；遮罩不要真的挡住操作（要 pointer-events 放行目标元素）。"
+    },
+    {
+      "id": "empty-state",
+      "category": "component",
+      "canonical": "Empty state",
+      "zh": "空状态",
+      "aliases": [
+        "暂无数据",
+        "空列表占位",
+        "没有内容提示",
+        "zero state",
+        "空态"
+      ],
+      "oneLine": "没有数据时显示的引导区：说明为什么空 + 下一步做什么。",
+      "css": "display: grid; justify-items: center; gap: 12px; padding: 48px 24px; text-align: center; color: #6b7280;",
+      "tailwind": "grid justify-items-center gap-3 px-6 py-12 text-center text-neutral-500",
+      "confusedWith": [
+        {
+          "id": "skeleton",
+          "note": "骨架屏是加载中，空状态是加载完确实没数据"
+        }
+      ],
+      "notFor": "加载中显示空状态是典型 bug；筛选后为空要和“从来没数据”区分文案。"
+    },
+    {
+      "id": "skeleton",
+      "category": "state",
+      "canonical": "Skeleton screen",
+      "zh": "骨架屏",
+      "aliases": [
+        "占位加载块",
+        "骨架加载",
+        "灰块加载",
+        "placeholder loading",
+        "骨架图",
+        "加载占位",
+        "loading placeholder"
+      ],
+      "oneLine": "用和真实内容同形状的灰块替代白屏或转圈。",
+      "css": "background: linear-gradient(90deg, rgb(0 0 0 / 0.06) 25%, rgb(0 0 0 / 0.03) 37%, rgb(0 0 0 / 0.06) 63%); background-size: 400% 100%; border-radius: 6px; animation: shimmer 1.4s ease infinite;",
+      "tailwind": "rounded-md bg-[linear-gradient(90deg,rgb(0_0_0/0.06)_25%,rgb(0_0_0/0.03)_37%,rgb(0_0_0/0.06)_63%)] bg-[length:400%_100%] animate-shimmer",
+      "confusedWith": [
+        {
+          "id": "shimmer",
+          "note": "shimmer 是骨架屏上可选的那道扫光，不是骨架本身"
+        }
+      ],
+      "notFor": "骨架形状和最终布局不一致会造成跳动（CLS），比白屏更糟；加载 <300ms 就别上骨架。"
+    },
+    {
+      "id": "shimmer",
+      "category": "state",
+      "canonical": "Shimmer",
+      "zh": "流光 / 扫光",
+      "aliases": [
+        "扫光效果",
+        "高光扫过",
+        "加载流光",
+        "shine effect",
+        "光带划过"
+      ],
+      "oneLine": "一道斜向高光在元素表面反复划过，常叠在骨架屏上。",
+      "css": "background-image: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.55) 50%, transparent 60%); background-size: 200% 100%; animation: sweep 1.6s linear infinite; @keyframes sweep { to { background-position: -200% 0; } }",
+      "tailwind": "bg-[linear-gradient(105deg,transparent_40%,rgb(255_255_255/0.55)_50%,transparent_60%)] bg-[length:200%_100%] animate-sweep",
+      "confusedWith": [
+        {
+          "id": "skeleton",
+          "note": "骨架是形状占位，shimmer 是它上面的动画层"
+        }
+      ],
+      "notFor": "无限循环的扫光很耗注意力，列表里几十个一起扫会晕；尊重 prefers-reduced-motion。"
+    },
+    {
+      "id": "focus-visible",
+      "category": "state",
+      "canonical": "Focus ring (`:focus-visible`)",
+      "zh": "键盘焦点环",
+      "aliases": [
+        "聚焦描边",
+        "焦点框",
+        "键盘选中边框",
+        "tab 焦点样式",
+        "outline"
+      ],
+      "oneLine": "只在键盘导航时出现的可见焦点框，鼠标点击不出现。",
+      "css": ":focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; border-radius: inherit; }",
+      "tailwind": "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500",
+      "confusedWith": [
+        {
+          "id": "hairline-border",
+          "note": "发丝边是装饰，焦点环是可达性要求"
+        }
+      ],
+      "notFor": "用 :focus 代替会让鼠标点击也出现边框；`outline: none` 且无替代是最常见的无障碍事故。"
+    },
+    {
+      "id": "disabled",
+      "category": "state",
+      "canonical": "Disabled state",
+      "zh": "禁用态",
+      "aliases": [
+        "不可点击",
+        "灰掉按钮",
+        "禁用按钮",
+        "置灰"
+      ],
+      "oneLine": "控件不可用时的视觉与语义状态：降不透明度 + 禁用指针 + aria。",
+      "css": "opacity: 0.5; cursor: not-allowed; pointer-events: none;",
+      "tailwind": "opacity-50 cursor-not-allowed pointer-events-none",
+      "confusedWith": [
+        {
+          "id": "skeleton",
+          "note": "骨架是加载中，禁用是确实不可用"
+        }
+      ],
+      "notFor": "`pointer-events: none` 会让按钮无法被聚焦、也无法显示“为什么禁用”的提示；更好的做法是保留可聚焦 + tooltip 说明原因。"
+    },
+    {
+      "id": "optimistic-update",
+      "category": "state",
+      "canonical": "Optimistic update",
+      "zh": "乐观更新",
+      "aliases": [
+        "先展示后提交",
+        "立刻生效再回滚",
+        "假乐观 UI",
+        "optimistic UI"
+      ],
+      "oneLine": "点完立刻把结果画到界面上，请求失败再回滚并提示。",
+      "css": "",
+      "tailwind": "",
+      "confusedWith": [
+        {
+          "id": "skeleton",
+          "note": "骨架屏是等结果，乐观更新是不等"
+        }
+      ],
+      "notFor": "不可逆、涉及钱或删除的操作别乐观；回滚时必须明确告知用户“刚才那步没成功”。"
+    },
+    {
+      "id": "bento-grid",
+      "category": "layout",
+      "canonical": "Bento grid",
+      "zh": "便当格布局",
+      "aliases": [
+        "不等格网格",
+        "大小格拼接",
+        "宫格卡片墙",
+        "bento layout",
+        "拼图网格",
+        "仪表盘网格",
+        "卡片矩阵"
+      ],
+      "oneLine": "大小不一的卡片按网格对齐拼在一起的仪表盘式排布。",
+      "css": "display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 120px; gap: 12px;",
+      "tailwind": "grid grid-cols-6 auto-rows-[120px] gap-3",
+      "confusedWith": [
+        {
+          "id": "masonry",
+          "note": "masonry 高度自由、不对齐行"
+        }
+      ],
+      "notFor": "内容长度不可控时会出现大片空白；移动端必须降级成单列。"
+    },
+    {
+      "id": "masonry",
+      "category": "layout",
+      "canonical": "Masonry",
+      "zh": "瀑布流",
+      "aliases": [
+        "瀑布流布局",
+        "交错网格",
+        "Pinterest 布局",
+        "高低错落列表",
+        "卡片墙",
+        "瀑布流卡片"
+      ],
+      "oneLine": "等宽不等高的卡片按列填充，行与行不对齐。",
+      "css": "column-count: 3; column-gap: 12px; break-inside: avoid;",
+      "tailwind": "columns-3 gap-3 [&>*]:break-inside-avoid",
+      "confusedWith": [
+        {
+          "id": "bento-grid",
+          "note": "bento 行对齐、有固定行高"
+        }
+      ],
+      "notFor": "column 方案会改变阅读顺序（先竖后横），键盘/屏幕阅读器体验差；大数据量要虚拟化，但瀑布流虚拟化很难。"
+    },
+    {
+      "id": "sticky-header",
+      "category": "layout",
+      "canonical": "Sticky header",
+      "zh": "吸顶头部",
+      "aliases": [
+        "吸顶导航",
+        "固定头",
+        "滚动时固定的标题栏",
+        "sticky nav"
+      ],
+      "oneLine": "滚动时贴在视口顶部、滚出容器后脱离的头部。",
+      "css": "position: sticky; top: 0; z-index: 30; backdrop-filter: blur(8px); background: rgb(255 255 255 / 0.8);",
+      "tailwind": "sticky top-0 z-30 bg-white/80 backdrop-blur-md",
+      "confusedWith": [
+        {
+          "id": "glassmorphism",
+          "note": "吸顶常用玻璃质感，但那是视觉，不是布局"
+        }
+      ],
+      "notFor": "任何祖先有 overflow:hidden/auto 都会让 sticky 失效；锚点跳转会躲在头部下面，需要 scroll-margin-top。"
+    },
+    {
+      "id": "split-view",
+      "category": "layout",
+      "canonical": "Split view",
+      "zh": "列表详情分栏",
+      "aliases": [
+        "左右分栏",
+        "双栏布局",
+        "主从布局",
+        "master detail"
+      ],
+      "oneLine": "左侧列表、右侧详情，各自独立滚动。",
+      "css": "display: grid; grid-template-columns: minmax(260px, 320px) 1fr; height: 100dvh; overflow: hidden;",
+      "tailwind": "grid grid-cols-[minmax(260px,320px)_1fr] h-dvh overflow-hidden",
+      "confusedWith": [
+        {
+          "id": "inset-sidebar",
+          "note": "inset sidebar 是导航侧栏，split view 是两栏同权内容"
+        }
+      ],
+      "notFor": "窄屏必须变成“列表 → 详情”的栈式导航，两栏挤在 800px 下无法用。"
+    },
+    {
+      "id": "inset-sidebar",
+      "category": "layout",
+      "canonical": "Inset sidebar",
+      "zh": "内嵌侧边栏",
+      "aliases": [
+        "悬浮侧栏",
+        "带边距的侧边栏",
+        "浮起侧栏",
+        "圆角侧栏",
+        "app shell"
+      ],
+      "oneLine": "侧栏不贴边，四周留白 + 圆角，像浮在页面里的一块面板。",
+      "css": "display: grid; grid-template-columns: 260px 1fr; gap: 12px; padding: 12px; height: 100dvh;",
+      "tailwind": "grid grid-cols-[260px_1fr] gap-3 p-3 h-dvh",
+      "confusedWith": [
+        {
+          "id": "split-view",
+          "note": "split view 无外层留白，边框到边"
+        }
+      ],
+      "notFor": "多了一层 padding 后 h-dvh 容易撑出滚动条，要用 box-sizing + min-height:0 处理。"
+    },
+    {
+      "id": "scroll-snap-carousel",
+      "category": "layout",
+      "canonical": "Scroll-snap carousel",
+      "zh": "吸附式横滑",
+      "aliases": [
+        "卡片横滑",
+        "横向滚动吸附",
+        "左右滑动卡片",
+        "snap 轮播",
+        "swiper 原生版",
+        "横向滑动卡片",
+        "单手滑动的卡片列表"
+      ],
+      "oneLine": "用原生横向滚动 + scroll-snap，不用 JS 也能一张张停靠。",
+      "css": "display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;",
+      "tailwind": "flex gap-3 overflow-x-auto snap-x snap-mandatory overscroll-x-contain [scrollbar-width:none]",
+      "confusedWith": [
+        {
+          "id": "masonry",
+          "note": "瀑布流是纵向多列"
+        }
+      ],
+      "notFor": "每个子项要 `scroll-snap-align: start` 才吸附；键盘用户需要能 tab 进子项，全屏横滑要注意焦点顺序。"
+    },
+    {
+      "id": "full-bleed",
+      "category": "layout",
+      "canonical": "Full-bleed",
+      "zh": "通栏 / 全出血",
+      "aliases": [
+        "突破容器宽度",
+        "通栏图",
+        "撑满屏宽的内容",
+        "edge to edge"
+      ],
+      "oneLine": "让某块内容突破居中容器的最大宽度，直接顶到视口两边。",
+      "css": "width: 100vw; margin-inline: calc(50% - 50vw);",
+      "tailwind": "w-screen mx-[calc(50%-50vw)]",
+      "confusedWith": [
+        {
+          "id": "split-view",
+          "note": "无关但常被混着描述"
+        }
+      ],
+      "notFor": "100vw 会把滚动条宽度算进去导致横向溢出，优先 `width:100%; margin-inline: calc(50% - 50cqw)` 或用 grid 的 full-bleed 列。"
+    },
+    {
+      "id": "container-query",
+      "category": "layout",
+      "canonical": "Container query",
+      "zh": "容器查询",
+      "aliases": [
+        "按父容器宽度响应",
+        "组件级响应式",
+        "不像媒体查询那样按屏宽"
+      ],
+      "oneLine": "按父容器宽度而非视口宽度切换样式，组件可以放到任何位置。",
+      "css": ".card-wrap { container-type: inline-size; } @container (min-width: 480px) { .card { grid-template-columns: 80px 1fr; } }",
+      "tailwind": "@container 语法：wrap 上加 @container，子项用 @md:grid-cols-[80px_1fr]",
+      "confusedWith": [],
+      "notFor": "container-type: inline-size 会建立新的包含块，里面的 sticky/百分比定位会变；旧浏览器要 fallback。"
+    },
+    {
+      "id": "eyebrow",
+      "category": "typography",
+      "canonical": "Eyebrow / overline",
+      "zh": "引题小字",
+      "aliases": [
+        "标题上方小字",
+        "上标小字",
+        "kicker",
+        "overline",
+        "小标签文字"
+      ],
+      "oneLine": "标题上方那行小号、大写、加字距的文字，用来分类。",
+      "css": "font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280;",
+      "tailwind": "text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500",
+      "confusedWith": [
+        {
+          "id": "badge",
+          "note": "徽标有底色，引题是纯文字"
+        }
+      ],
+      "notFor": "中文没有大写，text-transform 无效，要用字重 + 字距 + 颜色区分；应用界面里每张卡片都加引题会变成“AI 味”重灾区。"
+    },
+    {
+      "id": "tabular-nums",
+      "category": "typography",
+      "canonical": "Tabular figures",
+      "zh": "等宽数字",
+      "aliases": [
+        "数字对齐",
+        "表格数字",
+        "等宽数字字体",
+        "金额不跳动",
+        "tnum"
+      ],
+      "oneLine": "让每个数字占同样宽度，表格和跳动计数不会左右抖。",
+      "css": "font-variant-numeric: tabular-nums;",
+      "tailwind": "tabular-nums",
+      "confusedWith": [],
+      "notFor": "大标题数字用 tabular 会显得松散，正文数字也用 proportional 更耐看。"
+    },
+    {
+      "id": "line-clamp",
+      "category": "typography",
+      "canonical": "Line clamp",
+      "zh": "多行截断",
+      "aliases": [
+        "限制行数",
+        "省略号截断",
+        "两行截断",
+        "文字折叠",
+        "-webkit-line-clamp"
+      ],
+      "oneLine": "限制显示行数，超出部分加省略号。",
+      "css": "display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;",
+      "tailwind": "line-clamp-2",
+      "confusedWith": [
+        {
+          "id": "masked-fade",
+          "note": "渐隐隐藏是淡出，不是省略号"
+        }
+      ],
+      "notFor": "截断后用户可能永远看不到全文，重要内容要配展开；截断在 flex 子项里需要 min-width: 0。"
+    },
+    {
+      "id": "text-balance",
+      "category": "typography",
+      "canonical": "Text balance / pretty",
+      "zh": "换行平衡",
+      "aliases": [
+        "标题不断成孤字",
+        "避免最后一行只有一个词",
+        "bwidow 控制",
+        "text-wrap"
+      ],
+      "oneLine": "让浏览器均衡分配各行长度，标题不会最后一行只剩一个词。",
+      "css": "text-wrap: balance;",
+      "tailwind": "text-balance / text-pretty",
+      "confusedWith": [],
+      "notFor": "balance 只对短文本（≤6 行）有效且开销略大，长正文改用 text-wrap: pretty。"
+    },
+    {
+      "id": "measure",
+      "category": "typography",
+      "canonical": "Measure (line length)",
+      "zh": "行宽 / 最佳行长",
+      "aliases": [
+        "每行字符数",
+        "行太长不好读",
+        "阅读列宽",
+        "65ch"
+      ],
+      "oneLine": "正文单行 45～75 字符（约 65ch）最易读。",
+      "css": "max-width: 65ch;",
+      "tailwind": "max-w-[65ch]",
+      "confusedWith": [
+        {
+          "id": "split-view",
+          "note": "列宽是排版度量，分栏是布局"
+        }
+      ],
+      "notFor": "表格、代码、数据面板不受此约束。"
+    },
+    {
+      "id": "tracking",
+      "category": "typography",
+      "canonical": "Tracking (letter-spacing)",
+      "zh": "字距",
+      "aliases": [
+        "字母间距",
+        "字间距",
+        "字距收紧",
+        "letter-spacing"
+      ],
+      "oneLine": "大字号收紧、小字号放大写字母时放宽，是排版的基本手感。",
+      "css": "font-size: 18px; letter-spacing: -0.02em;",
+      "tailwind": "text-xl tracking-tight",
+      "confusedWith": [],
+      "notFor": "中文不要随意加 tracking，汉字间距变化会破坏字面率；只有全大写小字才需要 +0.06em 左右的正字距。"
+    },
+    {
+      "id": "stagger",
+      "category": "motion",
+      "canonical": "Stagger",
+      "zh": "级联出场",
+      "aliases": [
+        "错峰动画",
+        "依次出现",
+        "瀑布式入场",
+        "列表逐个淡入",
+        "延迟序列"
+      ],
+      "oneLine": "多个元素按固定延迟依次动画，形成波浪。",
+      "css": ".item { animation: fade-up 360ms cubic-bezier(0.22, 1, 0.36, 1) both; } .item:nth-child(1) { animation-delay: 0ms; } .item:nth-child(2) { animation-delay: 40ms; } /* 或用 --i 变量 */",
+      "tailwind": "[&>*]:animate-fade-up [&>*:nth-child(2)]:[animation-delay:40ms]",
+      "confusedWith": [
+        {
+          "id": "scroll-reveal",
+          "note": "scroll reveal 由滚动触发，stagger 由出现触发"
+        }
+      ],
+      "notFor": "延迟要 30～50ms 且总时长封顶（<500ms），否则用户会等；20 条以上列表不要逐个延迟。"
+    },
+    {
+      "id": "spring",
+      "category": "motion",
+      "canonical": "Spring",
+      "zh": "弹簧动画",
+      "aliases": [
+        "回弹动画",
+        "有弹性的过渡",
+        "物理动画",
+        "bouncy",
+        "stiffness damping"
+      ],
+      "oneLine": "由刚度/阻尼描述的运动，会过冲再回来，适合手势和拖拽。",
+      "css": "transition: transform 420ms linear(0, 0.35 18%, 0.75 34%, 0.96 48%, 1.06 60%, 1.02 72%, 1 100%);",
+      "tailwind": "推荐用 motion/framer-motion 的 spring 参数，或 linear() 自定义",
+      "confusedWith": [
+        {
+          "id": "ease-out-enter",
+          "note": "ease-out 不会过冲"
+        }
+      ],
+      "notFor": "反复出现的微交互（hover、开关）用弹簧会显得廉价；过冲会越过边界造成内容被裁。"
+    },
+    {
+      "id": "ease-out-enter",
+      "category": "motion",
+      "canonical": "Ease-out for entrances",
+      "zh": "进场减速缓动",
+      "aliases": [
+        "缓入缓出选哪个",
+        "进场用 ease-out",
+        "出场 ease-in",
+        "cubic-bezier"
+      ],
+      "oneLine": "元素出现用 ease-out（快起慢收），离开用 ease-in，符合物理直觉。",
+      "css": "transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); /* 离开 */ transition: transform 150ms cubic-bezier(0.4, 0, 1, 1);",
+      "tailwind": "ease-out duration-200",
+      "confusedWith": [
+        {
+          "id": "spring",
+          "note": "弹簧有过冲，缓动没有"
+        }
+      ],
+      "notFor": "linear 只用于无限循环（旋转、扫光）；UI 过渡用 ease-in-out 会显得迟钝。"
+    },
+    {
+      "id": "origin-aware",
+      "category": "motion",
+      "canonical": "Origin-aware animation",
+      "zh": "从触发点展开",
+      "aliases": [
+        "从按钮长出来",
+        "锚点缩放",
+        "弹出从哪开始",
+        "transform-origin 跟随"
+      ],
+      "oneLine": "浮层从触发它的按钮位置展开，而不是从自己中心缩放。",
+      "css": ".popover { transform-origin: var(--origin, top center); animation: pop 180ms cubic-bezier(0.22, 1, 0.36, 1); } @keyframes pop { from { opacity: 0; transform: scale(0.96); } }",
+      "tailwind": "origin-top-left animate-[pop_180ms_cubic-bezier(0.22,1,0.36,1)]",
+      "confusedWith": [
+        {
+          "id": "shared-element",
+          "note": "共享元素是同一个元素跨页面移动"
+        }
+      ],
+      "notFor": "origin 要按实际触发点动态设置，写死 origin-center 就丢了空间感。"
+    },
+    {
+      "id": "shared-element",
+      "category": "motion",
+      "canonical": "Shared element transition",
+      "zh": "共享元素转场",
+      "aliases": [
+        "无缝转场",
+        "图片放大到详情",
+        "元素跨页移动",
+        "hero transition",
+        "view transitions"
+      ],
+      "oneLine": "同一个元素在两次视图之间连续移动/变形，用户跟得上位置变化。",
+      "css": ".thumb { view-transition-name: hero; } ::view-transition-old(hero), ::view-transition-new(hero) { animation-duration: 320ms; }",
+      "tailwind": "[view-transition-name:hero]",
+      "confusedWith": [
+        {
+          "id": "origin-aware",
+          "note": "origin 是浮层展开，共享元素是页面切换"
+        },
+        {
+          "id": "layout-animation",
+          "note": "FLIP 是同一页内位置变化"
+        }
+      ],
+      "notFor": "同屏只能有一个相同 view-transition-name；需要 document.startViewTransition 且浏览器支持度要检查。"
+    },
+    {
+      "id": "layout-animation",
+      "category": "motion",
+      "canonical": "Layout animation (FLIP)",
+      "zh": "布局过渡",
+      "aliases": [
+        "FLIP",
+        "位置自动过渡",
+        "列表重排动画",
+        "元素移动动画",
+        "reorder animation"
+      ],
+      "oneLine": "元素因为 DOM 变化换了位置时，用 FLIP 补一段平滑移动。",
+      "css": ".item { transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1); } /* JS: 记录 first/last rect，反向 apply transform 再释放 */",
+      "tailwind": "配 framer-motion layout 或自己写 FLIP",
+      "confusedWith": [
+        {
+          "id": "shared-element",
+          "note": "共享元素跨视图，FLIP 是同视图重排"
+        }
+      ],
+      "notFor": "每次重排都动画会让界面迟钝，批量更新时合并成一次。"
+    },
+    {
+      "id": "rubber-banding",
+      "category": "motion",
+      "canonical": "Rubber-banding",
+      "zh": "橡皮筋回弹",
+      "aliases": [
+        "越界回弹",
+        "下拉回弹",
+        "iOS 那种拉过头弹回来",
+        "overscroll bounce"
+      ],
+      "oneLine": "滚到边界后还能被拉动一点，松手弹回，表示“到头了”。",
+      "css": "overscroll-behavior: contain; /* 自定义回弹需 JS 手势 + transform 阻尼 */",
+      "tailwind": "overscroll-contain",
+      "confusedWith": [
+        {
+          "id": "spring",
+          "note": "弹簧是缓动模型，橡皮筋是越界行为"
+        }
+      ],
+      "notFor": "桌面端滚动条被覆盖会让人以为页面坏了；`overscroll-behavior` 只能关不能造，造需要 JS。"
+    },
+    {
+      "id": "scroll-reveal",
+      "category": "motion",
+      "canonical": "Scroll reveal",
+      "zh": "滚动进入动画",
+      "aliases": [
+        "滚到才出现",
+        "随滚动淡入",
+        "进场动画",
+        "intersection observer 动画",
+        "reveal on scroll"
+      ],
+      "oneLine": "元素滚进视口时才播放淡入/上移动画。",
+      "css": ".reveal { opacity: 0; transform: translateY(12px); transition: opacity 400ms, transform 400ms cubic-bezier(0.22, 1, 0.36, 1); } .reveal.in { opacity: 1; transform: none; }",
+      "tailwind": "opacity-0 translate-y-3 transition data-[in=true]:opacity-100 data-[in=true]:translate-y-0",
+      "confusedWith": [
+        {
+          "id": "stagger",
+          "note": "stagger 是多元素延迟，reveal 是滚动触发"
+        }
+      ],
+      "notFor": "首屏内容不要 reveal（会等一帧才出现，像闪了一下）；必须尊重 prefers-reduced-motion。"
+    },
+    {
+      "id": "number-ticker",
+      "category": "motion",
+      "canonical": "Number ticker",
+      "zh": "数字滚动",
+      "aliases": [
+        "数字跳动",
+        "金额滚动动画",
+        "计数器动画",
+        "count up",
+        "数字翻滚"
+      ],
+      "oneLine": "数值变化时数字逐位滚动到新值，而不是瞬间替换。",
+      "css": "font-variant-numeric: tabular-nums; transition: none; /* 需 JS 或逐位 transform 实现 */",
+      "tailwind": "tabular-nums + JS 驱动",
+      "confusedWith": [
+        {
+          "id": "tabular-nums",
+          "note": "等宽数字是让它不抖，滚动是让它动"
+        }
+      ],
+      "notFor": "实时数据频繁变化时滚动会永远播不完；且必须同时保证屏幕阅读器读到最终值。"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "skill_name": "ui-vocab",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "那种有点透明、后面糊糊的卡片叫什么？",
+      "expected_output": "先给「玻璃拟态 / glassmorphism」，一句话解释（半透明 + backdrop-filter 模糊），并主动区分半透明填充；需要落地时给 CSS/Tailwind。",
+      "files": [],
+      "expectations": [
+        "术语前置：首行出现「玻璃拟态」或 glassmorphism",
+        "提到 backdrop-filter / background 半透明是实现关键",
+        "至少给 1 条易混项（半透明填充 或 neumorphism）",
+        "回答简短，不是教程"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我想要一个点删除之后在原地弹出来问确认的小气泡，不要整页弹窗",
+      "expected_output": "识别为 popconfirm（气泡确认），给出和 modal-dialog 的差异，给出 CSS 片段。",
+      "files": [],
+      "expectations": [
+        "给出 popconfirm（或气泡确认）这个术语",
+        "明确对比 modal-dialog 的适用场景",
+        "给可粘贴的 css 或 tailwind"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "这个叫 popup 吧？帮我加个 popup",
+      "expected_output": "指出 popup 是含糊叫法，按追问协议收敛：是需要点击后浮在触发元素旁（popover）、还是拦截整页（modal-dialog）、还是从底部升起（sheet）。",
+      "files": [],
+      "expectations": [
+        "不直接把 popup 当成某个具体组件实现",
+        "给出 2-3 个候选术语并说明区别",
+        "用行为（是否拦截整页 / 出现位置）做区分"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "列表滚到底部有阴影提示还能滚，这个效果叫什么",
+      "expected_output": "scroll shadow（滚动阴影），区别于 masked-fade（真的把内容擦掉）。",
+      "files": [],
+      "expectations": [
+        "给出 scroll shadow / 滚动阴影",
+        "与边缘渐隐（mask）区分开",
+        "给出 background-attachment 实现或指出需封装工具类"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "动画想做成列表里一个个依次出现的波浪感",
+      "expected_output": "stagger（级联/错峰出场），给出 30-50ms 延迟与总时长上限的建议，提醒尊重 reduced-motion。",
+      "files": [],
+      "expectations": [
+        "给出 stagger 术语",
+        "给出具体延迟数值区间",
+        "提到 prefers-reduced-motion 或列表过长时不要逐个延迟"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "帮我把这个卡片换成磨砂玻璃，深色背景上的",
+      "expected_output": "给出 glassmorphism 实现，并警告深色纯色背景上几乎不可见（notFor），建议叠加 aurora-glow 或在背后放内容。",
+      "files": [],
+      "expectations": [
+        "给出 glassmorphism 的实现代码",
+        "主动指出深色纯色背景下效果失效的翻车条件",
+        "给出可行替代（背景放弥散光斑 / 提高描边对比）"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "我要一个 zebra rows 那种一行深一行浅的表格",
+      "expected_output": "说明词库无此项，给出近似规范名 zebra striping / alternating rows 及 `tr:nth-child(even)` 实现，并明确是近似、不入库或询问是否登记。",
+      "files": [],
+      "expectations": [
+        "不编造词库条目",
+        "给出 zebra striping 与 nth-child 实现",
+        "说明词库暂无并按登记规则询问/登记"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "/skill:ui-vocab 那个压暗整页只留一块亮着的新手引导",
+      "expected_output": "spotlight tour / coach mark（引导高亮），给出 mask-image 挖洞实现，并与 spotlight-hover（光标光斑）区分。",
+      "files": [],
+      "expectations": [
+        "给出 spotlight tour 或 coach mark",
+        "给出 mask-image radial-gradient 挖洞方案",
+        "与卡片上的光标跟随光斑区分"
+      ]
+    }
+  ]
+}

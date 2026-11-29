@@ -1,0 +1,38 @@
+{
+  "name": "ui-vocab",
+  "version": "0.1.0",
+  "description": "说出效果名，拿到代码：把模糊的中文/口语样式描述反查成准确的前端术语与 CSS",
+  "type": "module",
+  "bin": {
+    "ui-vocab": "bin/ui-vocab.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "data",
+    "references",
+    "demo",
+    "SKILL.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node lib/build.mjs",
+    "check": "node bin/check.mjs",
+    "open": "node bin/ui-vocab.mjs open",
+    "test": "node --test test/*.test.mjs",
+    "verify": "npm run check && npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "design-system",
+    "terminology",
+    "glossary",
+    "css",
+    "tailwindcss",
+    "agent-skill",
+    "vibe-coding"
+  ],
+  "license": "MIT"
+}

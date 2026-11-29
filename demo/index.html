@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ui-vocab 效果预览</title>
+<style>
+  :root { --line: rgb(0 0 0 / .08); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; font: 15px/1.6 -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; color: #111; background: #fafafa; }
+  header h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 0 0 28px; color: #6b7280; font-size: 13px; }
+  h2 { font-size: 15px; margin: 32px 0 12px; color: #6b7280; font-weight: 600; }
+  h2 small { font-weight: 400; opacity: .6; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .stage { position: relative; padding: 16px; background: linear-gradient(135deg, #fef3c7, #e0e7ff 48%, #d1fae5); }
+  .deco { position: absolute; inset: 16px; display: grid; place-items: center; font: 800 44px/1 -apple-system, system-ui, sans-serif; color: rgb(15 23 42 / .16); letter-spacing: -0.02em; pointer-events: none; }
+  .card h3 { margin: 12px 12px 0; font-size: 14px; }
+  .card h3 small { display: block; font-weight: 400; font-size: 11px; color: #9ca3af; }
+  .card p { margin: 6px 12px 0; font-size: 12px; color: #4b5563; }
+  .card code { margin: 8px 12px 12px; font-size: 11px; color: #9ca3af; }
+</style>
+<style>
+.p-glassmorphism { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-glassmorphism { background: rgb(255 255 255 / 0.6); backdrop-filter: blur(12px) saturate(180%); border: 1px solid rgb(255 255 255 / 0.25); box-shadow: 0 8px 32px rgb(0 0 0 / 0.12); }
+.p-translucent-fill { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-translucent-fill { background: rgb(255 255 255 / 0.75); border: 1px solid rgb(0 0 0 / 0.06); }
+.p-neumorphism { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-neumorphism { background: #e8eaf0; border-radius: 16px; box-shadow: 6px 6px 12px #c5c8d2, -6px -6px 12px #ffffff; }
+.p-neubrutalism { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-neubrutalism { background: #ffd93d; border: 3px solid #000; border-radius: 0; box-shadow: 4px 4px 0 #000; }
+.p-aurora-glow { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #fff; }
+.p-aurora-glow { background: radial-gradient(60% 60% at 25% 25%, rgb(124 58 237 / 0.55), transparent 70%), radial-gradient(55% 55% at 78% 62%, rgb(6 182 212 / 0.45), transparent 70%), #0b0b12; }
+.p-mesh-gradient { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #fff; }
+.p-mesh-gradient { background-image: radial-gradient(at 12% 18%, #6366f1 0, transparent 55%), radial-gradient(at 82% 12%, #06b6d4 0, transparent 50%), radial-gradient(at 55% 88%, #f472b6 0, transparent 55%), radial-gradient(at 92% 78%, #fbbf24 0, transparent 45%); }
+.p-noise-texture { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-noise-texture { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"); }
+.p-inner-glow { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-inner-glow { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 24px rgb(99 102 241 / 0.35); }
+.p-gradient-border { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #fff; }
+.p-gradient-border { border: 1px solid transparent; border-radius: 12px; background: linear-gradient(#0b0b12, #0b0b12) padding-box, linear-gradient(120deg, #6366f1, #06b6d4) border-box; }
+.p-spotlight-hover { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #fff; }
+.p-spotlight-hover { background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.12), transparent 70%); }
+.p-masked-fade { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-masked-fade { mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
+.p-scroll-shadow { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-scroll-shadow { background: linear-gradient(#fff 30%, rgb(255 255 255 / 0)) center top, linear-gradient(rgb(255 255 255 / 0), #fff 70%) center bottom, radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.18), transparent) center top, radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.18), transparent) center bottom; background-repeat: no-repeat; background-size: 100% 40px, 100% 40px, 100% 14px, 100% 14px; background-attachment: local, local, scroll, scroll; }
+.p-hairline-border { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-hairline-border { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); }
+.p-layered-shadow { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-layered-shadow { box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 8px rgb(0 0 0 / 0.06), 0 12px 24px rgb(0 0 0 / 0.08); }
+.p-eyebrow { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280; }
+.p-tabular-nums { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-tabular-nums { font-variant-numeric: tabular-nums; }
+.p-line-clamp { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-line-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.p-text-balance { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-text-balance { text-wrap: balance; }
+.p-measure { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-measure { max-width: 65ch; }
+.p-tracking { position: relative; z-index: 1; min-height: 96px; display: grid; place-items: center; padding: 12px; border-radius: 10px; font-size: 15px; color: #111; }
+.p-tracking { font-size: 18px; letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ui-vocab 效果预览</h1>
+  <p>由 <code>npm run build</code> 从 data/terms.json 生成。每张卡背景下有「Aa 背面」文案，用于观察半透明与模糊是否成立。共 20 条可视效果。</p>
+</header>
+  <h2>质感 / 效果 <small>14</small></h2>
+  <section class="grid">
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-glassmorphism">Aa 示例 123</div></div>
+        <h3>玻璃拟态<small>Glassmorphism</small></h3>
+        <p>半透明面板 + 背景模糊，让下层内容透出来但看不清细节。</p>
+        <code>磨砂玻璃 · 毛玻璃 · 半透明模糊 · 磨砂卡片</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-translucent-fill">Aa 示例 123</div></div>
+        <h3>半透明填充<small>Translucent fill</small></h3>
+        <p>只降低背景不透明度，不做模糊，能看清背后内容。</p>
+        <code>半透明底色 · 透明背景块 · alpha 填充 · semi-transparent</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-neumorphism">Aa 示例 123</div></div>
+        <h3>拟态 / 软拟物<small>Neumorphism</small></h3>
+        <p>同色背景 + 一明一暗两道方向相反的阴影，做出被压出来或按下去的错觉。</p>
+        <code>拟态 · 软拟物 · 凸起按钮 · 凹陷面板</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-neubrutalism">Aa 示例 123</div></div>
+        <h3>新粗野主义<small>Neubrutalism</small></h3>
+        <p>大色块 + 粗黑描边 + 无模糊的硬边投影，刻意粗糙。</p>
+        <code>粗黑边 · 野蛮主义 · 硬边投影 · 零圆角大色块</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-aurora-glow">Aa 示例 123</div></div>
+        <h3>弥散辉光<small>Aurora / ambient glow</small></h3>
+        <p>几个大模糊的彩色圆形光斑铺在背景上，形成柔和的范围光。</p>
+        <code>极光 · 柔光团 · 背景光斑 · 光晕背景</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-mesh-gradient">Aa 示例 123</div></div>
+        <h3>网格渐变<small>Mesh gradient</small></h3>
+        <p>用 3～5 个径向渐变叠出无方向感的过渡底图。</p>
+        <code>多点渐变 · 网格渐变背景 · 弥散渐变 · mesh background</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-noise-texture">Aa 示例 123</div></div>
+        <h3>噪点纹理<small>Noise / grain</small></h3>
+        <p>叠一层低不透明度噪点，消掉渐变的塑料感并掩盖色带。</p>
+        <code>颗粒感 · 噪点 · 胶片颗粒 · 磨砂质感</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-inner-glow">Aa 示例 123</div></div>
+        <h3>内发光<small>Inner glow</small></h3>
+        <p>inset 阴影在元素内侧打一圈光，让面板像被从后方照亮。</p>
+        <code>内阴影 · 内亮边 · 内发光描边 · inset glow</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-gradient-border">Aa 示例 123</div></div>
+        <h3>渐变描边<small>Gradient border</small></h3>
+        <p>双层 background（padding-box + border-box）实现真正的渐变边线。</p>
+        <code>彩色边框 · 渐变边框 · 流光边框(静态) · gradient stroke</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-spotlight-hover">Aa 示例 123</div></div>
+        <h3>光标跟随光斑<small>Spotlight (cursor-follow)</small></h3>
+        <p>用 CSS 变量记录指针位置，radial-gradient 在光标处点亮一小片。</p>
+        <code>鼠标聚光 · 跟随动效 · 光斑悬停 · spotlight card</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-masked-fade">Aa 示例 123</div></div>
+        <h3>边缘渐隐<small>Masked fade (edge fade)</small></h3>
+        <p>mask-image 线性渐变把元素的上下/左右边缘吃掉，暗示内容还在延伸。</p>
+        <code>两端渐隐 · 淡出遮罩 · 渐隐文字 · fade mask</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-scroll-shadow">Aa 示例 123</div></div>
+        <h3>滚动阴影<small>Scroll shadow</small></h3>
+        <p>顶部/底部出现内阴影，告诉用户“这里还能滚”。</p>
+        <code>滚动边缘阴影 · 可滚动提示 · 上下渐隐阴影 · scroll hint</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-hairline-border">Aa 示例 123</div></div>
+        <h3>发丝边<small>Hairline border</small></h3>
+        <p>一个物理像素级的细描边，用半透明色而不是实色灰。</p>
+        <code>1px 细边 · 细描边 · 半透明描边 · 细分隔线</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-layered-shadow">Aa 示例 123</div></div>
+        <h3>分层投影<small>Layered elevation shadow</small></h3>
+        <p>2～4 层不同半径不同不透明度的阴影叠加，模拟真实受光。</p>
+        <code>多层阴影 · 真实投影 · 高度阴影 · elevation</code>
+      </article>
+  </section>
+
+
+  <h2>排版 <small>6</small></h2>
+  <section class="grid">
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-eyebrow">Aa 0123 排版示例：这一段文字用来观察行宽、截断、字距与换行平衡的实际效果，长度足够让限制行数的效果显形。</div></div>
+        <h3>引题小字<small>Eyebrow / overline</small></h3>
+        <p>标题上方那行小号、大写、加字距的文字，用来分类。</p>
+        <code>标题上方小字 · 上标小字 · kicker · overline</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-tabular-nums">Aa 0123 排版示例：这一段文字用来观察行宽、截断、字距与换行平衡的实际效果，长度足够让限制行数的效果显形。</div></div>
+        <h3>等宽数字<small>Tabular figures</small></h3>
+        <p>让每个数字占同样宽度，表格和跳动计数不会左右抖。</p>
+        <code>数字对齐 · 表格数字 · 等宽数字字体 · 金额不跳动</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-line-clamp">Aa 0123 排版示例：这一段文字用来观察行宽、截断、字距与换行平衡的实际效果，长度足够让限制行数的效果显形。</div></div>
+        <h3>多行截断<small>Line clamp</small></h3>
+        <p>限制显示行数，超出部分加省略号。</p>
+        <code>限制行数 · 省略号截断 · 两行截断 · 文字折叠</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-text-balance">Aa 0123 排版示例：这一段文字用来观察行宽、截断、字距与换行平衡的实际效果，长度足够让限制行数的效果显形。</div></div>
+        <h3>换行平衡<small>Text balance / pretty</small></h3>
+        <p>让浏览器均衡分配各行长度，标题不会最后一行只剩一个词。</p>
+        <code>标题不断成孤字 · 避免最后一行只有一个词 · bwidow 控制 · text-wrap</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-measure">Aa 0123 排版示例：这一段文字用来观察行宽、截断、字距与换行平衡的实际效果，长度足够让限制行数的效果显形。</div></div>
+        <h3>行宽 / 最佳行长<small>Measure (line length)</small></h3>
+        <p>正文单行 45～75 字符（约 65ch）最易读。</p>
+        <code>每行字符数 · 行太长不好读 · 阅读列宽 · 65ch</code>
+      </article>
+      <article class="card">
+        <div class="stage"><div class="deco">Aa 背面</div><div class="p-tracking">Aa 0123 排版示例：这一段文字用来观察行宽、截断、字距与换行平衡的实际效果，长度足够让限制行数的效果显形。</div></div>
+        <h3>字距<small>Tracking (letter-spacing)</small></h3>
+        <p>大字号收紧、小字号放大写字母时放宽，是排版的基本手感。</p>
+        <code>字母间距 · 字间距 · 字距收紧 · letter-spacing</code>
+      </article>
+  </section>
+
+
+</body>
+</html>
