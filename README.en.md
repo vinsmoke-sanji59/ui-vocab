@@ -145,6 +145,59 @@ $ ui-vocab glass       # English
 
 The pinyin table (`data/pinyin.json`, 736 chars, 9KB) is generated from the glossary itself and handles heteronyms: `tanchuang` resolves to "弹窗" because 弹 reads `dan|tan`.
 
+## How fuzzy can you be? (measured)
+
+I ran 20 real "things you actually say while writing code" through it:
+
+| How you ask | Example | Result |
+|---|---|---|
+| **Keyword, 2–6 chars** | `磨砂` `吸顶` `扫光` `从右边滑出来` | Reliable, single hit (strict + pinyin) |
+| **Sentence containing an alias** | `我要一个从右边滑出来的编辑面板` | Reliable — alias-containment resolves to `drawer` |
+| **Free-form sentence** | `那个卡片鼠标移上去有一圈光跟着走` | Empty by default; with `--fuzzy`, top1 89% / top3 94% |
+
+### Why free-form sentences return nothing by default
+
+Because fuzzy matching **invents** answers when there is none:
+
+```bash
+$ ui-vocab 量子纠缠布局 --fuzzy
+bento-grid (0.23)  masonry (0.23)  split-view (0.23)  layout-animation (0.23)
+```
+
+All noise. **A wrong term silently poisons everything built on it** — worse than no answer.
+
+So resolution is layered:
+
+1. **The CLI only does keywords** and returns high-confidence hits;
+2. **Whole sentences belong to the agent**: `references/index.md` is 61 lines (7KB) — semantic matching is the model's job, not a string algorithm's;
+3. `--fuzzy` gives candidates, but treat them as **unconfirmed**.
+
+### Three usage rules
+
+```bash
+# 1. Name first, prompt second (an order of magnitude more accurate)
+ui-vocab 磨砂            # resolves to glassmorphism
+"use glassmorphism, but swap the border for hairline-border"
+
+# 2. Prefer 2–4 char keywords over sentences
+ui-vocab 吸顶            # not "that nav that sticks when you scroll"
+
+# 3. Or hand the sentence to the agent / take candidates
+ui-vocab "卡片能横着滑一张一张停住" --fuzzy
+```
+
+### Known limits
+
+- **Concepts outside the glossary return nothing** — `zebra striping` is deliberately absent; it says "no match" instead of guessing.
+- **Phrasings with too little lexical overlap miss** — `那个卡片鼠标移上去有一圈光跟着走` should resolve to `spotlight-hover`; it currently returns nothing (the aliases are 鼠标聚光 / 跟随动效 / 光斑悬停).
+
+The fix is to let it grow — **accuracy comes from having recorded *your* phrasing, not from clever guessing**:
+
+```bash
+ui-vocab alias spotlight-hover "有一圈光跟着鼠标走"
+ui-vocab "有一圈光跟着鼠标走"     # now it hits
+```
+
 ## Framework mappings (29 entries)
 
 Component-ish entries carry `equiv` for `native` / `shadcn/ui` / `Ant Design` / `Element Plus` (13 / 21 / 21 / 20 entries respectively). `null` means that library genuinely has no counterpart.

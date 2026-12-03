@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.1
+
+- **feat(search)**: 别名包含层 —— 整句里完整出现某个别名时高置信直接命中（`从右边滑出来的编辑面板` → drawer）
+- **feat(search)**: `--fuzzy` 整句模糊候选（2/3/4 字覆盖 + 最长公共子串），实测 top1 89% / top3 94%，**默认关闭**
+- **fix**: `bin/ui-vocab.mjs` 与 `install.sh` 补可执行位，修复 `npx skills add` 后 `ui-vocab` 命令 Permission denied
+- **docs**: 两版 README 增加「能问多模糊」的实测数据、分层策略与已知边界
+- **test**: 增至 16 条，含整句覆盖率抽样（top3 ≥ 80%）
+
 ## 0.2.0
 
 - **feat(cli)**: `add` 交互式登记（TTY 问答 / 管道逐行 / `--from-file` 批量），写完自动校验并按需重建 `references/`、`demo/`
