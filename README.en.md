@@ -51,6 +51,7 @@ Plain glossaries only cover B. A and C are where imprecise prompts actually come
 | Option | Command | When |
 |---|---|---|
 | agent skill | `npx skills add vinsmoke-sanji59/ui-vocab` | default; install once |
+| Pi package (pinned) | `pi install git:github.com/vinsmoke-sanji59/ui-vocab@v0.2.2` | on Pi, pinned version |
 | try it once | `npx skills use vinsmoke-sanji59/ui-vocab` | just want to see how it answers |
 | run the CLI | `npx -y github:vinsmoke-sanji59/ui-vocab mosha` | no install at all |
 | edit the glossary | `git clone …` + `install.sh` | adding your own terms |
@@ -72,6 +73,8 @@ git clone git@github.com:vinsmoke-sanji59/ui-vocab.git ~/code/ui-vocab
 ```
 
 The agent loads it automatically when you ask "what's this effect called", or force it: `/skill:ui-vocab frosted`.
+
+> Pick **one** of the two skill installs — installing both makes the same skill appear twice in the system prompt.
 
 ### 2. As a CLI
 

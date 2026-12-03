@@ -42,6 +42,7 @@ $ ui-vocab 磨砂玻璃
 | 方式 | 命令 | 适合 |
 |---|---|---|
 | agent skill | `npx skills add vinsmoke-sanji59/ui-vocab` | 大多数情况，装一次长期用 |
+| Pi 包（版本化） | `pi install git:github.com/vinsmoke-sanji59/ui-vocab@v0.2.2` | 用 pi 且想锁定版本 |
 | 临时试一次 | `npx skills use vinsmoke-sanji59/ui-vocab` | 只想看看它怎么回答 |
 | 直接跑 CLI | `npx -y github:vinsmoke-sanji59/ui-vocab mosha` | 不想安装，随用随走 |
 | 改词库 / 开发 | `git clone …` + `install.sh` | 要往词库加自己的词 |
@@ -63,6 +64,8 @@ git clone git@github.com:vinsmoke-sanji59/ui-vocab.git ~/code/ui-vocab
 ```
 
 装好后 agent 会在你说"这个效果叫什么"时自动加载；也可以强制调用：`/skill:ui-vocab 磨砂`。
+
+> 两种 skill 安装方式**二选一**：同时用会让系统提示里出现两条同名 skill。
 
 ### 2. 作为命令行工具
 
@@ -145,6 +148,8 @@ $ ui-vocab glass       # 英文
 | **关键词 2–6 字** | `磨砂` `吸顶` `扫光` `从右边滑出来` | 准，一条命中（严格匹配 + 拼音） |
 | **整句但含词库别名** | `我要一个从右边滑出来的编辑面板` | 准（别名包含层直接命中 `drawer`） |
 | **自由整句** | `那个卡片鼠标移上去有一圈光跟着走` | 默认**空手**；加 `--fuzzy` 后 top1 89% / top3 94% |
+
+> 中文关键词命中率高是因为中文命中走子串匹配（`磨砂` → `磨砂玻璃`）；英文走词首对齐（`glass` 不再命中 `sta-gg-er`）。
 
 ### 为什么整句默认空手
 
