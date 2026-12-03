@@ -7,30 +7,53 @@ description: 把模糊的口语/中文样式描述反查成准确的前端术语
 
 用户说得出**感觉**、说不出**名字**时用这个 skill：先查词库拿到规范名 + 实现，再回到任务。
 
-## 查词顺序（不要跳过第 1 步）
+## 查词顺序
 
-1. **CLI 优先**（最快、最准，词库 60+ 条）：
-   ```bash
-   node <skill-dir>/bin/ui-vocab.mjs 磨砂玻璃        # 中英混搜、口语也行
-   node <skill-dir>/bin/ui-vocab.mjs "从下面滑上来的"
-   node <skill-dir>/bin/ui-vocab.mjs mosha           # 拼音/首字母：mosha、msbl、boli
-   node <skill-dir>/bin/ui-vocab.mjs glass --json    # 机器可读，含 css/tailwind/equiv
-   node <skill-dir>/bin/ui-vocab.mjs list effect      # 浏览分类
-   node <skill-dir>/bin/ui-vocab.mjs fw shadcn        # 某个框架的对应组件全集
-   node <skill-dir>/bin/ui-vocab.mjs "整句描述" --fuzzy # 整句 → 低置信候选
-   ```
-   装了全局命令后可直接 `ui-vocab 磨砂玻璃`。
+先看用户给的是**关键词**还是**整句**，再选路径——这一步判断错，后面全是浪费。
 
-   **CLI 只吃关键词，不做语义**：`ui-vocab 磨砂`、`ui-vocab 从右边滑出来` 命中率很高；把整句需求（"卡片移上去有一圈光跟着走"）丢给它基本空手，这是故意的——宁可空手，不要错配一个术语。
-   整句请走第 2 步（`references/index.md` 只有 61 行，你读一遍做语义匹配完全够）；实在想拿候选再加 `--fuzzy`，但结果必须当作**待确认**，不能直接写进代码。
-2. CLI 无命中，或用户给的是**整句/段落式需求** → 读 `references/index.md`（61 行，一行一条），用语义匹配挑出候选。这一步是你的强项，别指望 CLI。
-3. 需要上下文或做辨析 → 读对应分类文件 `references/{effect,component,layout,typography,motion,state}.md`。
+### A. 关键词 / 短句（2～6 字，或几个词）→ 查 CLI
+
+```bash
+node <skill-dir>/bin/ui-vocab.mjs 磨砂玻璃        # 中英混搜
+node <skill-dir>/bin/ui-vocab.mjs 从下面滑上来      # 口语短语
+node <skill-dir>/bin/ui-vocab.mjs mosha           # 拼音/首字母：mosha、msbl、boli
+node <skill-dir>/bin/ui-vocab.mjs glass --json    # 机器可读，含 css/tailwind/equiv
+node <skill-dir>/bin/ui-vocab.mjs list effect      # 浏览分类
+node <skill-dir>/bin/ui-vocab.mjs fw shadcn        # 某框架的对应组件全集
+```
+
+装了全局命令后可直接 `ui-vocab 磨砂玻璃`。
+
+实测（20 条真实说法）：**关键词基本一条命中**；**整句只有 15% 命中**。CLI 是关键词检索，不做语义。
+
+### B. 整句 / 段落式需求 → **跳过 CLI，直接读索引**
+
+"卡片移上去有一圈光跟着走"这种，CLI 会空手，这是故意的：**宁可空手，也不错配**（错的术语会污染后面所有代码）。
+
+```bash
+# 直接读这个文件即可，61 行 / 7KB
+references/index.md
+```
+
+用语义匹配挑候选——这是你的强项，比字符串算法准得多。**不要先试 CLI 再空手回来**，那只是浪费一轮工具调用。
+
+### C. 用户明确要"给我几个候选" → `--fuzzy`
+
+```bash
+node <skill-dir>/bin/ui-vocab.mjs "整句描述" --fuzzy
+```
+
+实测 top1 89% / top3 94%，但分不清"真匹配"和"噪声"（无答案时会给一堆 0.23 的假候选）。**结果必须标注为待确认**，不能直接写进代码。
+
+### D. 需要辨析 / 上下文 → 分类文件
+
+`references/{effect,component,layout,typography,motion,state}.md`
 
 **不要凭记忆编术语。** 词库没有的，明确说"词库里没有"，给最接近的近似名，并说明是近似。
 
 ## 回答格式
 
-用户只问"叫什么"时，**先给名字**，3 行以内：
+用户只问"叫什么"时，**先给名字**，3 行以内（**带词条 id**，方便复核 `#glassmorphism`）：
 
 ```
 **玻璃拟态**（Glassmorphism）
@@ -86,5 +109,6 @@ node <skill-dir>/bin/ui-vocab.mjs add
 ## 边界
 
 - 只负责**命名 + 落地片段**，不做整体设计评审、不改动与本次命名无关的代码。
+- 回答里带上词条 id（`#glassmorphism`）。没有 id 就说明你在凭记忆说话——这句话对你自己也成立。
 - 词条里的 `notFor` 要当真：它记录的是"这个效果在什么情况下会翻车"，比定义更有价值。
 - 效果能不能看，交给 `demo/index.html`（`node bin/ui-vocab.mjs open`），不要在回答里用文字描述视觉。

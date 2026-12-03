@@ -1,6 +1,6 @@
 {
   "name": "ui-vocab",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "说出效果名，拿到代码：把模糊的中文/口语/拼音样式描述反查成准确的前端术语、CSS 与组件库对应名",
   "type": "module",
   "bin": {

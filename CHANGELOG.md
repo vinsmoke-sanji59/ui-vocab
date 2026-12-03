@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+- **feat(skill)**: SKILL.md 按查询形态分流（关键词 → CLI；整句 → 直接读 `references/index.md`，不再先试 CLI 空手一趟），并写明实测命中率
+- **feat(skill)**: 要求回答带词条 id（`#glassmorphism`），让"是查的还是编的"可复核
+- **test**: 16 条全绿
+
 ## 0.2.1
 
 - **feat(search)**: 别名包含层 —— 整句里完整出现某个别名时高置信直接命中（`从右边滑出来的编辑面板` → drawer）
